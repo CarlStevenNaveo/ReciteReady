@@ -179,9 +179,13 @@
             <!-- Footer Session Link -->
             <div class="d-flex justify-content-between align-items-center text-muted small px-2">
                 <span><i class="bi bi-shuffle me-1"></i> Randomized oral sequence active</span>
-                <a href="{% url 'practice_results' practice_session.id %}" class="text-dark fw-semibold text-decoration-none" onclick="return confirm('End this practice session early? Current progress will be scored.');">
-                    <i class="bi bi-x-circle me-1"></i> End Session Early
-                </a>
+                <form method="post" action="{% url 'practice_results' practice_session.id %}" class="d-inline" onsubmit="return confirm('End this practice session early? Current progress will be scored.');">
+                    {% csrf_token %}
+                    <input type="hidden" name="end_early" value="1">
+                    <button type="submit" class="btn btn-link p-0 text-dark fw-semibold text-decoration-none small">
+                        <i class="bi bi-x-circle me-1"></i> End Session Early
+                    </button>
+                </form>
             </div>
         </div>
     </div>
@@ -196,6 +200,8 @@
     let timerInterval = null;
     let recognition = null;
     let isRecording = false;
+    let hadSpeechError = false;
+    let isSubmitting = false;
 
     if (timeLimit > 0) {
         const timerArc = document.getElementById('timerArc');
@@ -238,18 +244,39 @@
     }
 
     function submitRating(rating) {
+        if (isSubmitting) return;
+        isSubmitting = true;
+        document.querySelectorAll('.lu-rubric-btn').forEach(btn => { btn.disabled = true; });
         const userAnswer = document.getElementById('userAnswerInput').value;
         document.getElementById('finalUserAnswer').value = userAnswer;
-        document.getElementById('finalTimeSpent').value = timeSpent;
+        document.getElementById('finalTimeSpent').value = Math.max(0, timeSpent);
         document.getElementById('finalSelfRating').value = rating;
         document.getElementById('answerForm').submit();
     }
 
+    function setSpeechStatus(iconClass, message, isWarning = false) {
+        const statusEl = document.getElementById('speechStatus');
+        if (!statusEl) return;
+        statusEl.className = isWarning ? 'small text-dark fw-semibold mt-2' : 'small text-muted mt-2';
+        statusEl.textContent = '';
+        const icon = document.createElement('i');
+        icon.className = iconClass + ' me-1';
+        statusEl.appendChild(icon);
+        statusEl.appendChild(document.createTextNode(message));
+    }
+
     function initSpeech() {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const micBtn = document.getElementById('micBtn');
+        const micText = document.getElementById('micText');
         if (!SpeechRecognition) {
-            document.getElementById('speechStatus').innerHTML = '<i class="bi bi-info-circle me-1"></i> Voice recognition not supported in this browser. Type your key points directly.';
-            document.getElementById('micBtn').disabled = true;
+            setSpeechStatus(
+                'bi bi-info-circle',
+                'Voice transcription is not supported in this browser (requires Chrome or Edge). Type your response above — all timed drill features work normally.',
+                true
+            );
+            if (micBtn) micBtn.disabled = true;
+            if (micText) micText.textContent = 'Voice Unavailable';
             return;
         }
 
@@ -259,11 +286,12 @@
         recognition.lang = 'en-US';
 
         recognition.onstart = function() {
+            hadSpeechError = false;
             isRecording = true;
             document.getElementById('micBtn').classList.add('recording-pulse');
             document.getElementById('micIcon').className = 'bi bi-stop-circle-fill';
             document.getElementById('micText').textContent = 'Stop Speaking';
-            document.getElementById('speechStatus').innerHTML = '<strong class="text-dark"><i class="bi bi-record-circle me-1"></i> Listening to your recitation...</strong>';
+            setSpeechStatus('bi bi-record-circle', 'Listening to your recitation...', true);
         };
 
         recognition.onresult = function(event) {
@@ -279,8 +307,25 @@
             }
         };
 
-        recognition.onerror = function() { stopSpeech(); };
-        recognition.onend = function() { stopSpeech(); };
+        recognition.onerror = function(event) {
+            hadSpeechError = true;
+            const errorMap = {
+                'not-allowed': 'Microphone permission denied. Allow microphone access in browser settings or type your response above.',
+                'service-not-allowed': 'Speech service blocked by browser settings. Type your response above instead.',
+                'audio-capture': 'No microphone detected. Connect a microphone or type your response above.',
+                'no-speech': 'No speech detected. Click "Speak Answer" to try again or type your response above.',
+                'network': 'Speech transcription service unavailable (network error). Type your response above.'
+            };
+            const msg = errorMap[event.error] || 'Voice transcription interrupted. Retry or type your response above.';
+            stopSpeech(false);
+            setSpeechStatus('bi bi-exclamation-circle', msg, true);
+        };
+
+        recognition.onend = function() {
+            if (!hadSpeechError) {
+                stopSpeech(true);
+            }
+        };
     }
 
     function toggleSpeechRecognition() {
@@ -289,20 +334,28 @@
 
         if (isRecording) {
             recognition.stop();
-            stopSpeech();
+            stopSpeech(true);
         } else {
-            try { recognition.start(); } catch (e) { console.error(e); }
+            try {
+                hadSpeechError = false;
+                recognition.start();
+            } catch (e) {
+                hadSpeechError = true;
+                setSpeechStatus('bi bi-exclamation-circle', 'Unable to start microphone. Please type your response above.', true);
+            }
         }
     }
 
-    function stopSpeech() {
+    function stopSpeech(showCaptured = true) {
         isRecording = false;
         const btn = document.getElementById('micBtn');
         if (btn) {
             btn.classList.remove('recording-pulse');
             document.getElementById('micIcon').className = 'bi bi-mic';
             document.getElementById('micText').textContent = 'Speak Answer';
-            document.getElementById('speechStatus').innerHTML = '<i class="bi bi-check2 me-1"></i> Response captured. Reveal the model answer to self-evaluate.';
+            if (showCaptured) {
+                setSpeechStatus('bi bi-check2', 'Response captured. Reveal the model answer to self-evaluate.');
+            }
         }
     }
 
