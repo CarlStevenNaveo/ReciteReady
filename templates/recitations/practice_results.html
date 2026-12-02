@@ -93,7 +93,7 @@
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="lu-pill-dark" style="font-size: 0.72rem;">#{{ forloop.counter }}</span>
-                                <span class="lu-pill-soft" style="font-size: 0.72rem;">{{ attempt.question.get_difficulty_display }}</span>
+                                <span class="lu-pill-soft" style="font-size: 0.72rem;">{% if attempt.question %}{{ attempt.question.get_difficulty_display }}{% else %}Archived{% endif %}</span>
                                 <span class="small text-muted"><i class="bi bi-clock me-1"></i>{{ attempt.time_spent_seconds }}s</span>
                             </div>
 
@@ -106,7 +106,9 @@
                             {% endif %}
                         </div>
 
-                        <div class="fw-bold font-display text-dark fs-5 mb-2">{{ attempt.question.prompt }}</div>
+                        <div class="fw-bold font-display text-dark fs-5 mb-2">
+                            {% if attempt.question %}{{ attempt.question.prompt }}{% else %}{{ attempt.question_prompt_snapshot|default:"(Question removed from deck)" }}{% endif %}
+                        </div>
 
                         {% if attempt.user_answer %}
                             <div class="p-3 mb-2 rounded-3 bg-white border small">
@@ -117,7 +119,7 @@
 
                         <div class="p-3 rounded-3 bg-light border small">
                             <div class="text-muted text-uppercase fw-semibold mb-1" style="font-size: 0.68rem;">Model Key Points</div>
-                            <div class="text-dark" style="white-space: pre-line;">{{ attempt.question.expected_answer }}</div>
+                            <div class="text-dark" style="white-space: pre-line;">{% if attempt.question %}{{ attempt.question.expected_answer }}{% else %}{{ attempt.expected_answer_snapshot|default:"—" }}{% endif %}</div>
                         </div>
                     </div>
                 {% endfor %}
