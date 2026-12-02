@@ -17,14 +17,25 @@
                 </div>
 
                 <div class="p-4 p-md-5">
-                    <form method="post">
+                    <form method="post" novalidate>
                         {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert lu-alert small mb-3" role="alert">
+                                {% for err in form.non_field_errors %}
+                                    <div><i class="bi bi-exclamation-octagon-fill me-1"></i>{{ err }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
 
                         <div class="mb-3">
                             <label for="{{ form.difficulty.id_for_label }}" class="form-label fw-semibold small text-dark">
                                 <i class="bi bi-funnel me-1"></i> Difficulty Filter
                             </label>
                             {{ form.difficulty }}
+                            {% if form.difficulty.errors %}
+                                <div class="text-danger small mt-1">{{ form.difficulty.errors.0 }}</div>
+                            {% endif %}
                         </div>
 
                         <div class="mb-3">
@@ -32,6 +43,9 @@
                                 <i class="bi bi-stopwatch me-1"></i> Countdown Timer per Question
                             </label>
                             {{ form.time_limit }}
+                            {% if form.time_limit.errors %}
+                                <div class="text-danger small mt-1">{{ form.time_limit.errors.0 }}</div>
+                            {% endif %}
                         </div>
 
                         <div class="mb-3">
@@ -39,7 +53,10 @@
                                 <i class="bi bi-list-ol me-1"></i> Number of Questions
                             </label>
                             {{ form.question_count }}
-                            <div class="form-text small text-muted">Up to {{ available_count }} questions available in this deck.</div>
+                            <div class="form-text small text-muted">Up to {{ available_count }} questions available in this deck (max 50 per drill).</div>
+                            {% if form.question_count.errors %}
+                                <div class="text-danger small mt-1">{{ form.question_count.errors.0 }}</div>
+                            {% endif %}
                         </div>
 
                         <div class="mb-4 lu-ink-card p-3">
