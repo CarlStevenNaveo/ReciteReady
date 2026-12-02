@@ -26,8 +26,8 @@
                         <div class="lu-ring-wrap">
                             <svg viewBox="0 0 120 120">
                                 <circle cx="60" cy="60" r="50" stroke="#e5e5e5" stroke-width="7" fill="none"/>
-                                <circle cx="60" cy="60" r="50" stroke="#0a0a0a" stroke-width="7" fill="none"
-                                        stroke-dasharray="314" stroke-dashoffset="{{ readiness_offset }}" stroke-linecap="round"/>
+                                <circle class="lu-ring-progress" cx="60" cy="60" r="50" stroke="#0a0a0a" stroke-width="7" fill="none"
+                                        stroke-dasharray="314" stroke-dashoffset="{{ readiness_offset }}" data-target-offset="{{ readiness_offset }}" stroke-linecap="round"/>
                             </svg>
                             <div class="lu-ring-value">{{ readiness_score }}%</div>
                         </div>

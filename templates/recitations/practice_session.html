@@ -14,7 +14,7 @@
     }
     .question-prompt {
         font-family: 'Jost', sans-serif;
-        font-size: 1.55rem;
+        font-size: clamp(1.18rem, 3.8vw, 1.55rem);
         font-weight: 700;
         line-height: 1.4;
         color: #0a0a0a;
@@ -30,15 +30,22 @@
         align-items: center;
         gap: 0.35rem;
         color: #0a0a0a;
-        transition: all 0.18s ease;
+        transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .lu-rubric-btn:hover {
         background: #0a0a0a;
         color: #ffffff;
-        transform: translateY(-2px);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+    }
+    .lu-rubric-btn:active {
+        transform: scale(0.97);
     }
     .lu-rubric-btn:hover .rubric-sub {
         color: rgba(255, 255, 255, 0.72) !important;
+    }
+    #rubricContainer.lu-rubric-show {
+        animation: luFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 </style>
 {% endblock %}
@@ -238,7 +245,9 @@
     }
 
     function revealAnswer() {
-        document.getElementById('rubricContainer').style.display = 'block';
+        const container = document.getElementById('rubricContainer');
+        container.style.display = 'block';
+        container.classList.add('lu-rubric-show');
         document.getElementById('revealWrap').style.display = 'none';
         if (timerInterval) clearInterval(timerInterval);
     }

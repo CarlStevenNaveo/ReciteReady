@@ -45,9 +45,9 @@
         <div class="text-center px-3">
             <div class="lu-seam-pill flex-wrap justify-content-center">
                 <span><i class="bi bi-collection-fill me-1"></i> {{ stats.upcoming_recitations }} Decks Available</span>
-                <span class="text-muted">&bull;</span>
+                <span class="lu-seam-sep text-muted">&bull;</span>
                 <span><i class="bi bi-check2-circle me-1"></i> {{ stats.completed_recitations }} Drills Completed</span>
-                <span class="text-muted">&bull;</span>
+                <span class="lu-seam-sep text-muted">&bull;</span>
                 <span><i class="bi bi-award-fill me-1"></i> {{ stats.overall_grade }} Avg Score</span>
             </div>
         </div>
@@ -159,8 +159,8 @@
             </div>
 
             <!-- Last Seen / Recent Practice Attempts (Screen 3 Ink-Bordered Rows) -->
-            <div class="lu-card p-4" id="scores">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="lu-card p-4 lu-reveal" id="scores">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                     <div>
                         <h5 class="fw-bold text-dark mb-0">Recent Recitation Sessions</h5>
                         <span class="text-muted small">Click any session to review your answers and scoring</span>
@@ -211,8 +211,8 @@
                         <div class="lu-ring-wrap mb-2">
                             <svg viewBox="0 0 120 120">
                                 <circle cx="60" cy="60" r="50" stroke="#e5e5e5" stroke-width="7" fill="none"/>
-                                <circle cx="60" cy="60" r="50" stroke="#0a0a0a" stroke-width="7" fill="none"
-                                        stroke-dasharray="314" stroke-dashoffset="{{ stats.readiness_offset }}" stroke-linecap="round"/>
+                                <circle class="lu-ring-progress" cx="60" cy="60" r="50" stroke="#0a0a0a" stroke-width="7" fill="none"
+                                        stroke-dasharray="314" stroke-dashoffset="{{ stats.readiness_offset }}" data-target-offset="{{ stats.readiness_offset }}" stroke-linecap="round"/>
                             </svg>
                             <div class="lu-ring-value">{{ stats.readiness_score }}</div>
                         </div>
