@@ -49,22 +49,22 @@
 
                 <!-- Screen 4 Side-by-Side Stat Boxes -->
                 <div class="row g-3 mb-4">
-                    <div class="col-4">
-                        <div class="lu-ink-card p-3 text-center">
+                    <div class="col-6 col-sm-4">
+                        <div class="lu-ink-card p-3 text-center h-100">
                             <div class="fs-3 fw-bold font-display text-dark">{{ deck.question_count }}</div>
                             <div class="small text-muted">Questions</div>
                         </div>
                     </div>
-                    <div class="col-4">
-                        <div class="lu-ink-card p-3 text-center">
+                    <div class="col-6 col-sm-4">
+                        <div class="lu-ink-card p-3 text-center h-100">
                             <div class="fs-5 fw-bold font-display text-dark pt-1">{{ deck.easy_count }} / {{ deck.medium_count }} / {{ deck.hard_count }}</div>
                             <div class="small text-muted">E / M / H</div>
                         </div>
                     </div>
-                    <div class="col-4">
-                        <div class="lu-ink-card p-3 text-center">
-                            <div class="fs-6 fw-bold font-monospace text-dark pt-2">{{ deck.share_code }}</div>
-                            <button type="button" class="btn btn-link p-0 small text-dark text-decoration-none" onclick="navigator.clipboard.writeText('{{ deck.share_code }}'); alert('Share code copied: {{ deck.share_code }}');">
+                    <div class="col-12 col-sm-4">
+                        <div class="lu-ink-card p-3 text-center h-100">
+                            <div class="fs-6 fw-bold font-monospace text-dark pt-sm-2">{{ deck.share_code }}</div>
+                            <button type="button" class="btn btn-link p-0 small text-dark text-decoration-none" onclick="navigator.clipboard.writeText('{{ deck.share_code }}'); this.innerHTML='<i class=\'bi bi-check2\'></i> Copied!'; setTimeout(() => { this.innerHTML='<i class=\'bi bi-clipboard\'></i> Copy Code'; }, 1800);">
                                 <i class="bi bi-clipboard"></i> Copy Code
                             </button>
                         </div>
@@ -88,7 +88,7 @@
             <!-- Right: Screen 4 Monochrome Classroom/Oral Recitation Illustration -->
             <div class="col-lg-5 text-center">
                 <div class="p-4 rounded-4 bg-light border">
-                    <svg width="240" height="175" viewBox="0 0 260 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Oral recitation defense illustration">
+                    <svg class="img-fluid lu-float-svg" width="240" height="175" viewBox="0 0 260 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Oral recitation defense illustration">
                         <!-- Leaves -->
                         <path d="M40 162C22 142 20 116 36 98C48 118 54 140 50 162H40Z" fill="#d4d4d4"/>
                         <path d="M220 162C238 142 240 116 224 98C212 118 206 140 210 162H220Z" fill="#d4d4d4"/>
