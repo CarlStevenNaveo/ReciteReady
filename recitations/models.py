@@ -1,8 +1,9 @@
 import secrets
 import string
-from django.db import models
+from django.core.validators import MaxValueValidator, MinLengthValidator, MinValueValidator
+from django.db import models, transaction
+from django.db.models import Q
 from django.conf import settings
-from django.utils import timezone
 
 
 def generate_unique_share_code():
@@ -19,7 +20,10 @@ class Deck(models.Model):
         on_delete=models.CASCADE,
         related_name='decks'
     )
-    title = models.CharField(max_length=200)
+    title = models.CharField(
+        max_length=200,
+        validators=[MinLengthValidator(3)]
+    )
     description = models.TextField(blank=True)
     subject = models.CharField(max_length=100, blank=True)
     is_public = models.BooleanField(
@@ -38,24 +42,48 @@ class Deck(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['owner', 'title'],
+                name='unique_deck_title_per_owner'
+            )
+        ]
 
     def __str__(self):
         return f"{self.title} ({self.owner.username})"
 
+    def _prefetched_questions(self):
+        cache = getattr(self, '_prefetched_objects_cache', None)
+        if cache and 'questions' in cache:
+            return cache['questions']
+        return None
+
     @property
     def question_count(self):
+        prefetched = self._prefetched_questions()
+        if prefetched is not None:
+            return len(prefetched)
         return self.questions.count()
 
     @property
     def easy_count(self):
+        prefetched = self._prefetched_questions()
+        if prefetched is not None:
+            return sum(1 for q in prefetched if q.difficulty == 'EASY')
         return self.questions.filter(difficulty='EASY').count()
 
     @property
     def medium_count(self):
+        prefetched = self._prefetched_questions()
+        if prefetched is not None:
+            return sum(1 for q in prefetched if q.difficulty == 'MEDIUM')
         return self.questions.filter(difficulty='MEDIUM').count()
 
     @property
     def hard_count(self):
+        prefetched = self._prefetched_questions()
+        if prefetched is not None:
+            return sum(1 for q in prefetched if q.difficulty == 'HARD')
         return self.questions.filter(difficulty='HARD').count()
 
 
@@ -72,9 +100,11 @@ class Question(models.Model):
         related_name='questions'
     )
     prompt = models.TextField(
+        validators=[MinLengthValidator(5)],
         help_text="The recitation prompt, question, or problem to answer."
     )
     expected_answer = models.TextField(
+        validators=[MinLengthValidator(3)],
         help_text="Key points, formula, explanation, or ideal response for self-evaluation."
     )
     difficulty = models.CharField(
@@ -109,6 +139,13 @@ class PracticeSession(models.Model):
         ('ABANDONED', 'Abandoned'),
     ]
 
+    DIFFICULTY_FILTER_CHOICES = [
+        ('ALL', 'All Difficulties'),
+        ('EASY', 'Easy'),
+        ('MEDIUM', 'Medium'),
+        ('HARD', 'Hard'),
+    ]
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -124,21 +161,26 @@ class PracticeSession(models.Model):
         choices=STATUS_CHOICES,
         default='IN_PROGRESS'
     )
-    time_limit_per_question = models.IntegerField(
+    time_limit_per_question = models.PositiveIntegerField(
         default=60,
+        validators=[MinValueValidator(0), MaxValueValidator(600)],
         help_text="Time limit in seconds per question (0 for untimed)."
     )
     difficulty_filter = models.CharField(
         max_length=10,
+        choices=DIFFICULTY_FILTER_CHOICES,
         blank=True,
         default='ALL'
     )
-    total_questions = models.IntegerField(default=0)
-    completed_questions = models.IntegerField(default=0)
-    mastered_count = models.IntegerField(default=0)
-    partial_count = models.IntegerField(default=0)
-    needs_practice_count = models.IntegerField(default=0)
-    score_percentage = models.FloatField(default=0.0)
+    total_questions = models.PositiveIntegerField(default=0)
+    completed_questions = models.PositiveIntegerField(default=0)
+    mastered_count = models.PositiveIntegerField(default=0)
+    partial_count = models.PositiveIntegerField(default=0)
+    needs_practice_count = models.PositiveIntegerField(default=0)
+    score_percentage = models.FloatField(
+        default=0.0,
+        validators=[MinValueValidator(0.0), MaxValueValidator(100.0)]
+    )
     started_at = models.DateTimeField(auto_now_add=True)
     completed_at = models.DateTimeField(null=True, blank=True)
 
@@ -149,38 +191,46 @@ class PracticeSession(models.Model):
         return f"Session #{self.id} - {self.user.username} on {self.deck.title} ({self.status})"
 
     def calculate_score(self):
-        attempts = self.attempts.all()
-        if not attempts.exists():
-            self.score_percentage = 0.0
-            self.save(update_fields=['score_percentage'])
-            return 0.0
+        with transaction.atomic():
+            attempts = list(self.attempts.all())
+            if not attempts:
+                self.mastered_count = 0
+                self.partial_count = 0
+                self.needs_practice_count = 0
+                self.completed_questions = 0
+                self.score_percentage = 0.0
+                self.save(update_fields=[
+                    'mastered_count', 'partial_count', 'needs_practice_count',
+                    'completed_questions', 'score_percentage'
+                ])
+                return 0.0
 
-        total_pts = 0.0
-        max_pts = attempts.count() * 1.0
-        m_count = 0
-        p_count = 0
-        np_count = 0
+            total_pts = 0.0
+            max_pts = len(attempts) * 1.0
+            m_count = 0
+            p_count = 0
+            np_count = 0
 
-        for att in attempts:
-            if att.self_rating == 'MASTERED':
-                total_pts += 1.0
-                m_count += 1
-            elif att.self_rating == 'PARTIAL':
-                total_pts += 0.5
-                p_count += 1
-            else:
-                np_count += 1
+            for att in attempts:
+                if att.self_rating == 'MASTERED':
+                    total_pts += 1.0
+                    m_count += 1
+                elif att.self_rating == 'PARTIAL':
+                    total_pts += 0.5
+                    p_count += 1
+                else:
+                    np_count += 1
 
-        self.mastered_count = m_count
-        self.partial_count = p_count
-        self.needs_practice_count = np_count
-        self.completed_questions = attempts.count()
-        self.score_percentage = round((total_pts / max_pts) * 100, 1) if max_pts > 0 else 0.0
-        self.save(update_fields=[
-            'mastered_count', 'partial_count', 'needs_practice_count',
-            'completed_questions', 'score_percentage'
-        ])
-        return self.score_percentage
+            self.mastered_count = m_count
+            self.partial_count = p_count
+            self.needs_practice_count = np_count
+            self.completed_questions = len(attempts)
+            self.score_percentage = round((total_pts / max_pts) * 100, 1) if max_pts > 0 else 0.0
+            self.save(update_fields=[
+                'mastered_count', 'partial_count', 'needs_practice_count',
+                'completed_questions', 'score_percentage'
+            ])
+            return self.score_percentage
 
 
 class PracticeAttempt(models.Model):
@@ -198,9 +248,13 @@ class PracticeAttempt(models.Model):
     )
     question = models.ForeignKey(
         Question,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name='attempts'
     )
+    question_prompt_snapshot = models.TextField(blank=True, default='')
+    expected_answer_snapshot = models.TextField(blank=True, default='')
     user_answer = models.TextField(
         blank=True,
         help_text="Spoken / transcribed or typed response during practice"
@@ -210,14 +264,32 @@ class PracticeAttempt(models.Model):
         choices=RATING_CHOICES,
         default='NEEDS_PRACTICE'
     )
-    time_spent_seconds = models.IntegerField(default=0)
+    time_spent_seconds = models.PositiveIntegerField(
+        default=0,
+        validators=[MaxValueValidator(86400)]
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['id']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['session', 'question'],
+                condition=Q(question__isnull=False),
+                name='unique_attempt_per_session_question'
+            )
+        ]
+
+    def save(self, *args, **kwargs):
+        if self.question is not None:
+            if not self.question_prompt_snapshot:
+                self.question_prompt_snapshot = self.question.prompt
+            if not self.expected_answer_snapshot:
+                self.expected_answer_snapshot = self.question.expected_answer
+        super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"Attempt on Q#{self.question.id}: {self.self_rating}"
+        return f"Attempt on Q#{self.question_id or 'deleted'}: {self.self_rating}"
 
 
 class PracticeReminder(models.Model):
@@ -226,7 +298,11 @@ class PracticeReminder(models.Model):
         on_delete=models.CASCADE,
         related_name='reminders'
     )
-    title = models.CharField(max_length=150, default="Daily Recitation Drill")
+    title = models.CharField(
+        max_length=150,
+        default="Daily Recitation Drill",
+        validators=[MinLengthValidator(3)]
+    )
     reminder_time = models.TimeField()
     days_of_week = models.CharField(
         max_length=150,
@@ -238,6 +314,12 @@ class PracticeReminder(models.Model):
 
     class Meta:
         ordering = ['reminder_time']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'title', 'reminder_time'],
+                name='unique_reminder_per_user_title_time'
+            )
+        ]
 
     def __str__(self):
         return f"{self.title} at {self.reminder_time} ({self.user.username})"
