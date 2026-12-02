@@ -81,9 +81,9 @@ class RecitationFeaturesTestCase(TestCase):
         self.assertRedirects(response, reverse('deck_detail', args=[self.deck.id]))
 
     def test_deck_cloning(self):
-        """Students can clone public decks to their personal library."""
+        """Students can clone public decks to their personal library via POST."""
         self.client.force_login(self.other_user)
-        response = self.client.get(reverse('deck_clone', args=[self.deck.id]))
+        response = self.client.post(reverse('deck_clone', args=[self.deck.id]))
         self.assertEqual(response.status_code, 302)
         cloned_decks = Deck.objects.filter(owner=self.other_user)
         self.assertEqual(cloned_decks.count(), 1)

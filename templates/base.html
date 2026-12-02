@@ -641,26 +641,28 @@
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-1">
                     {% if user.is_authenticated %}
+                        {% with current_url=request.resolver_match.url_name|default:'' %}
                         <li class="nav-item">
-                            <a class="nav-link {% if request.resolver_match.url_name in 'role_dashboard instructor_dashboard student_dashboard' %}active{% endif %}" href="{% url 'role_dashboard' %}">
+                            <a class="nav-link {% if current_url == 'role_dashboard' or current_url == 'instructor_dashboard' or current_url == 'student_dashboard' %}active{% endif %}" href="{% url 'role_dashboard' %}">
                                 <i class="bi bi-grid-fill me-1"></i> Dashboard
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if 'deck' in request.resolver_match.url_name or 'question' in request.resolver_match.url_name or 'practice' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'deck_list' %}">
+                            <a class="nav-link {% if 'deck' in current_url or 'question' in current_url or 'practice' in current_url %}active{% endif %}" href="{% url 'deck_list' %}">
                                 <i class="bi bi-stack me-1"></i> Question Bank
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if 'analytics' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'analytics_dashboard' %}">
+                            <a class="nav-link {% if 'analytics' in current_url %}active{% endif %}" href="{% url 'analytics_dashboard' %}">
                                 <i class="bi bi-graph-up-arrow me-1"></i> Analytics
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if 'reminders' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'reminders' %}">
+                            <a class="nav-link {% if 'reminders' in current_url %}active{% endif %}" href="{% url 'reminders' %}">
                                 <i class="bi bi-alarm me-1"></i> Reminders
                             </a>
                         </li>
+                        {% endwith %}
                     {% else %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'home' %}#features">Features</a>

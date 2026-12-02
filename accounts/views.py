@@ -3,6 +3,7 @@ from django.contrib.auth import login as auth_login, logout as auth_logout, upda
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
 
 from .forms import UserRegistrationForm, UserLoginForm, UserProfileUpdateForm, CustomPasswordChangeForm
 from .decorators import role_required
@@ -84,9 +85,10 @@ def login_view(request):
     })
 
 
+@require_POST
 def logout_view(request):
     """
-    Ends the user's session and redirects to the login page with a success message.
+    Ends the user's session via POST only and redirects to the login page with a success message.
     """
     if request.user.is_authenticated:
         auth_logout(request)
@@ -121,7 +123,12 @@ def instructor_dashboard_view(request):
     from django.db.models import Avg
 
     total_students = User.objects.filter(role='STUDENT').count()
-    instructor_decks = Deck.objects.filter(owner=request.user).order_by('-created_at')
+    instructor_decks = (
+        Deck.objects.filter(owner=request.user)
+        .select_related('owner')
+        .prefetch_related('questions')
+        .order_by('-created_at')
+    )
     total_questions_authored = Question.objects.filter(deck__owner=request.user).count()
 
     completed_sessions = PracticeSession.objects.filter(status='COMPLETED').select_related('user', 'deck').order_by('-completed_at')

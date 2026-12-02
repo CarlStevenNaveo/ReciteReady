@@ -1,8 +1,31 @@
+import re
 from django import forms
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from .models import User
+
+PHONE_PATTERN = re.compile(r'^[+\d\s\-()]{7,20}$')
+MAX_AVATAR_BYTES = 5 * 1024 * 1024  # 5 MB
+ALLOWED_IMAGE_TYPES = {'image/jpeg', 'image/png', 'image/webp', 'image/gif'}
+
+
+def validate_contact_number_value(value):
+    cleaned = (value or '').strip()
+    if cleaned and not PHONE_PATTERN.match(cleaned):
+        raise ValidationError("Enter a valid contact number (7–20 digits, spaces, +, -, or parentheses).")
+    return cleaned
+
+
+def validate_profile_photo_file(photo):
+    if not photo:
+        return photo
+    if getattr(photo, 'size', 0) > MAX_AVATAR_BYTES:
+        raise ValidationError("Profile photo must be 5 MB or smaller.")
+    content_type = getattr(photo, 'content_type', None)
+    if content_type and content_type not in ALLOWED_IMAGE_TYPES:
+        raise ValidationError("Upload a valid image file (JPEG, PNG, WebP, or GIF).")
+    return photo
 
 
 class UserRegistrationForm(forms.ModelForm):
@@ -80,6 +103,12 @@ class UserRegistrationForm(forms.ModelForm):
         if User.objects.filter(email__iexact=email).exists():
             raise ValidationError("An account with this email address already exists.")
         return email
+
+    def clean_contact_number(self):
+        return validate_contact_number_value(self.cleaned_data.get('contact_number', ''))
+
+    def clean_profile_photo(self):
+        return validate_profile_photo_file(self.cleaned_data.get('profile_photo'))
 
     def clean(self):
         cleaned_data = super().clean()
@@ -212,3 +241,9 @@ class UserProfileUpdateForm(forms.ModelForm):
         if qs.exists():
             raise ValidationError("An account with this email address already exists.")
         return email
+
+    def clean_contact_number(self):
+        return validate_contact_number_value(self.cleaned_data.get('contact_number', ''))
+
+    def clean_profile_photo(self):
+        return validate_profile_photo_file(self.cleaned_data.get('profile_photo'))
