@@ -620,6 +620,18 @@
         /* ==========================================
            ANIMATIONS & MICRO-INTERACTIONS
         ========================================== */
+        @view-transition {
+            navigation: auto;
+        }
+
+        .lu-navbar {
+            view-transition-name: lu-navbar;
+        }
+
+        main {
+            view-transition-name: lu-main;
+        }
+
         @keyframes luFadeUp {
             from {
                 opacity: 0;
@@ -629,6 +641,188 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        /* Directional Page Switch & Back-Navigation Animations */
+        @keyframes luPageEnterForward {
+            from {
+                opacity: 0;
+                transform: translate3d(24px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes luPageEnterBack {
+            from {
+                opacity: 0;
+                transform: translate3d(-24px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes luPageLeaveForward {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(-22px, 0, 0);
+            }
+        }
+
+        @keyframes luPageLeaveBack {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(22px, 0, 0);
+            }
+        }
+
+        main.lu-enter-forward {
+            animation: luPageEnterForward 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        main.lu-enter-back {
+            animation: luPageEnterBack 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        main.lu-leave-forward {
+            animation: luPageLeaveForward 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
+            pointer-events: none;
+        }
+
+        main.lu-leave-back {
+            animation: luPageLeaveBack 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
+            pointer-events: none;
+        }
+
+        /* Sleek Top Monochrome Navigation Progress Bar */
+        #luRouteProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #ffffff 0%, #a3a3a3 100%);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        #luRouteProgress.lu-bar-active {
+            opacity: 1;
+            width: 78%;
+        }
+
+        /* Tactile Monochrome Ripple Wave on Button / Tile / Row Clicks */
+        .lu-ripple-host {
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes luRippleExpand {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0.42;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .lu-ripple-wave {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0);
+            animation: luRippleExpand 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 2;
+        }
+
+        .lu-ripple-light {
+            background: rgba(255, 255, 255, 0.38);
+        }
+
+        .lu-ripple-dark {
+            background: rgba(10, 10, 10, 0.18);
+        }
+
+        /* Back-Arrow Glide Micro-Interaction */
+        a .bi-arrow-left, button .bi-arrow-left {
+            display: inline-block;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        a:hover .bi-arrow-left, button:hover .bi-arrow-left {
+            transform: translateX(-4px);
+        }
+
+        /* Spring Physics on Switches, Checkboxes & Role Cards */
+        @keyframes luSwitchPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.018); }
+            100% { transform: scale(1); }
+        }
+
+        .form-switch .form-check-input {
+            cursor: pointer;
+            transition: background-position 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        transform 0.16s ease !important;
+        }
+
+        .form-switch .form-check-input:active {
+            transform: scale(0.92);
+        }
+
+        .lu-switch-pop {
+            animation: luSwitchPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Tactile Nav Tab Switching */
+        .lu-navbar .nav-link {
+            transition: color 0.18s ease, background-color 0.2s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .lu-navbar .nav-link:active {
+            transform: scale(0.95);
+        }
+
+        /* Submitting Button Feedback */
+        @keyframes luBtnSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .lu-btn-loading {
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .lu-btn-spinner {
+            display: inline-block;
+            width: 0.9em;
+            height: 0.9em;
+            border: 2px solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            vertical-align: -0.1em;
+            margin-right: 0.45rem;
+            animation: luBtnSpin 0.65s linear infinite;
         }
 
         @keyframes luAlertSlide {
@@ -726,8 +920,8 @@
         }
 
         .lu-btn-black:active, .lu-btn-outline:active, .lu-btn-white:active,
-        .btn-primary-custom:active {
-            transform: translateY(0) scale(0.98) !important;
+        .btn-primary-custom:active, .lu-play-circle:active, .lu-list-row:active {
+            transform: translateY(0) scale(0.96) !important;
         }
 
         .lu-square-tile {
@@ -907,6 +1101,8 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
+    <!-- Top Route Switch Progress Bar -->
+    <div id="luRouteProgress" aria-hidden="true"></div>
 
     <!-- Subtle Organic Contour Wave Backdrop (Inspired by Learn Up Canvas) -->
     <div class="lu-canvas-waves" aria-hidden="true">
@@ -1176,6 +1372,190 @@
                     });
                 });
             }
+
+            // ==========================================================
+            // PAGE SWITCH & GOING BACK DIRECTIONAL ANIMATIONS
+            // ==========================================================
+            const mainEl = document.querySelector('main');
+            const progressBar = document.getElementById('luRouteProgress');
+
+            function playEnterAnimation(dir) {
+                if (!mainEl || reducedMotion) return;
+                mainEl.classList.remove('lu-leave-forward', 'lu-leave-back', 'lu-enter-forward', 'lu-enter-back');
+                void mainEl.offsetWidth;
+                mainEl.classList.add(dir === 'back' ? 'lu-enter-back' : 'lu-enter-forward');
+                mainEl.addEventListener('animationend', () => {
+                    mainEl.classList.remove('lu-enter-forward', 'lu-enter-back');
+                }, { once: true });
+            }
+
+            function resetNavigationState() {
+                if (mainEl) {
+                    mainEl.classList.remove('lu-leave-forward', 'lu-leave-back');
+                }
+                if (progressBar) {
+                    progressBar.classList.remove('lu-bar-active');
+                    progressBar.style.width = '0%';
+                }
+                document.querySelectorAll('.lu-btn-loading').forEach((btn) => {
+                    btn.classList.remove('lu-btn-loading');
+                    const sp = btn.querySelector('.lu-btn-spinner');
+                    if (sp) sp.remove();
+                });
+            }
+
+            // Determine incoming navigation direction (Back button vs Forward link)
+            if (!reducedMotion) {
+                const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+                let storedDir = null;
+                try {
+                    storedDir = sessionStorage.getItem('luNavDir');
+                    sessionStorage.removeItem('luNavDir');
+                } catch (_) {}
+
+                if (navEntry && navEntry.type === 'back_forward') {
+                    playEnterAnimation('back');
+                } else if (storedDir === 'back' || storedDir === 'forward') {
+                    playEnterAnimation(storedDir);
+                }
+            }
+
+            // Handle browser Back/Forward bfcache restore smoothly
+            window.addEventListener('pageshow', (event) => {
+                resetNavigationState();
+                if (event.persisted) {
+                    playEnterAnimation('back');
+                }
+            });
+
+            // Detect Back/Cancel links vs Forward switch links
+            function isBackNavigationLink(anchor) {
+                if (anchor.dataset.nav === 'back') return true;
+                if (anchor.querySelector('.bi-arrow-left, .bi-chevron-left')) return true;
+                const label = (anchor.textContent || '').trim().toLowerCase();
+                return label.startsWith('back') || label === 'cancel' || label.startsWith('return');
+            }
+
+            document.addEventListener('click', (event) => {
+                if (reducedMotion || event.defaultPrevented) return;
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                const anchor = event.target.closest('a[href]');
+                if (!anchor) return;
+                if (anchor.target && anchor.target !== '_self') return;
+                if (anchor.hasAttribute('download') || anchor.hasAttribute('data-bs-toggle')) return;
+
+                const rawHref = anchor.getAttribute('href') || '';
+                if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+
+                let dest;
+                try {
+                    dest = new URL(anchor.href, window.location.href);
+                } catch (_) {
+                    return;
+                }
+                if (dest.origin !== window.location.origin) return;
+                // Skip same-page hash jumps
+                if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash) return;
+
+                const dir = isBackNavigationLink(anchor) ? 'back' : 'forward';
+                try {
+                    sessionStorage.setItem('luNavDir', dir);
+                } catch (_) {}
+
+                event.preventDefault();
+                if (progressBar) {
+                    progressBar.classList.add('lu-bar-active');
+                }
+                if (mainEl) {
+                    mainEl.classList.remove('lu-enter-forward', 'lu-enter-back');
+                    mainEl.classList.add(dir === 'back' ? 'lu-leave-back' : 'lu-leave-forward');
+                }
+                setTimeout(() => {
+                    window.location.href = dest.href;
+                }, 150);
+            });
+
+            // ==========================================================
+            // TACTILE BUTTON RIPPLE WAVE & SWITCH SPRING ANIMATIONS
+            // ==========================================================
+            const rippleSelector = [
+                '.lu-btn-black',
+                '.lu-btn-outline',
+                '.lu-btn-white',
+                '.btn-primary-custom',
+                '.lu-square-tile',
+                '.lu-list-row',
+                '.lu-rubric-btn',
+                '.lu-play-circle',
+                '.lu-navbar .nav-link',
+                '.lu-role-option'
+            ].join(', ');
+
+            document.addEventListener('pointerdown', (event) => {
+                if (reducedMotion) return;
+                const host = event.target.closest(rippleSelector);
+                if (!host || host.disabled || host.classList.contains('disabled')) return;
+
+                if (!host.classList.contains('lu-ripple-host')) {
+                    host.classList.add('lu-ripple-host');
+                }
+
+                const rect = host.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height) * 2.1;
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                const isDarkSurface = host.classList.contains('lu-btn-black')
+                    || host.classList.contains('btn-primary-custom')
+                    || host.classList.contains('lu-square-tile')
+                    || (host.classList.contains('nav-link') && !host.classList.contains('active'));
+
+                const wave = document.createElement('span');
+                wave.className = 'lu-ripple-wave ' + (isDarkSurface ? 'lu-ripple-light' : 'lu-ripple-dark');
+                wave.style.width = size + 'px';
+                wave.style.height = size + 'px';
+                wave.style.left = x + 'px';
+                wave.style.top = y + 'px';
+
+                host.appendChild(wave);
+                wave.addEventListener('animationend', () => wave.remove(), { once: true });
+            });
+
+            // Spring pop feedback when toggling switches or radio role cards
+            document.addEventListener('change', (event) => {
+                if (reducedMotion) return;
+                const input = event.target;
+                if (!input || input.tagName !== 'INPUT') return;
+
+                if (input.type === 'checkbox' || input.type === 'radio') {
+                    const card = input.closest('.lu-ink-card, .lu-role-option, .form-switch');
+                    if (card) {
+                        card.classList.remove('lu-switch-pop');
+                        void card.offsetWidth;
+                        card.classList.add('lu-switch-pop');
+                        card.addEventListener('animationend', () => card.classList.remove('lu-switch-pop'), { once: true });
+                    }
+                }
+            });
+
+            // Subtle tactile loading indicator on form submit buttons
+            document.addEventListener('submit', (event) => {
+                if (reducedMotion || event.defaultPrevented) return;
+                const form = event.target;
+                const submitter = event.submitter || form.querySelector('button[type="submit"]');
+                if (!submitter || submitter.classList.contains('dropdown-item')) return;
+                if (progressBar) {
+                    progressBar.classList.add('lu-bar-active');
+                }
+                if (submitter.matches('.lu-btn-black, .lu-btn-outline, .lu-btn-white, .btn-primary-custom') && !submitter.querySelector('.lu-btn-spinner')) {
+                    submitter.classList.add('lu-btn-loading');
+                    const spinner = document.createElement('span');
+                    spinner.className = 'lu-btn-spinner';
+                    spinner.setAttribute('aria-hidden', 'true');
+                    submitter.prepend(spinner);
+                }
+            });
         })();
     </script>
     {% block extra_js %}{% endblock %}
