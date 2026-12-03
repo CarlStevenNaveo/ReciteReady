@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f141e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>{% block title %}ReciteReady | Practice Randomly, Answer Confidently{% endblock %}</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,17 +17,28 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --lu-black: #0a0a0a;
-            --lu-ink: #141414;
-            --lu-charcoal: #262626;
-            --lu-gray-dark: #525252;
-            --lu-gray-muted: #737373;
-            --lu-gray-light: #a3a3a3;
-            --lu-border-soft: #e5e5e5;
-            --lu-border-ink: #171717;
-            --lu-surface-soft: #f5f5f5;
-            --lu-bg-canvas: #ececec;
+            --lu-black: #0c1018;
+            --lu-ink: #0f172a;
+            --lu-charcoal: #1e293b;
+            --lu-gray-dark: #475569;
+            --lu-gray-muted: #64748b;
+            --lu-gray-light: #94a3b8;
+            --lu-border-soft: rgba(15, 23, 42, 0.1);
+            --lu-border-ink: rgba(15, 23, 42, 0.22);
+            --lu-surface-soft: rgba(255, 255, 255, 0.56);
+            --lu-bg-canvas: #e9eff8;
             --lu-white: #ffffff;
+
+            /* Liquid Glass Tokens */
+            --lg-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.52) 100%);
+            --lg-surface-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+            --lg-dark-surface: linear-gradient(145deg, rgba(16, 21, 33, 0.84) 0%, rgba(10, 13, 22, 0.76) 100%);
+            --lg-border: 1px solid rgba(255, 255, 255, 0.76);
+            --lg-dark-border: 1px solid rgba(255, 255, 255, 0.16);
+            --lg-shadow: 0 18px 44px rgba(15, 23, 42, 0.08), 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1.5px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+            --lg-dark-shadow: 0 18px 42px rgba(8, 12, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+            --lg-blur: blur(22px) saturate(185%);
+            --lg-blur-heavy: blur(28px) saturate(200%);
         }
 
         * {
@@ -34,13 +48,16 @@
         html {
             overflow-x: clip;
             scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
             font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--lu-bg-canvas);
+            background: linear-gradient(135deg, #e5ecf7 0%, #f3f6fc 48%, #e2ebf8 100%);
+            background-attachment: fixed;
             color: var(--lu-ink);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             position: relative;
@@ -54,34 +71,84 @@
             letter-spacing: -0.02em;
         }
 
-        /* Subtle organic topographic contour lines on page canvas */
+        /* ==========================================
+           AMBIENT LIQUID GLASS MESH ORBS & WAVES
+        ========================================== */
+        .lu-liquid-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .lu-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(72px);
+            opacity: 0.72;
+            will-change: transform;
+        }
+
+        .lu-orb-1 {
+            width: 520px;
+            height: 520px;
+            top: -140px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(147, 197, 253, 0.52) 0%, rgba(191, 219, 254, 0.14) 58%, transparent 75%);
+            animation: luOrbFloat1 22s ease-in-out infinite;
+        }
+
+        .lu-orb-2 {
+            width: 560px;
+            height: 560px;
+            top: 22%;
+            right: -160px;
+            background: radial-gradient(circle, rgba(196, 181, 253, 0.44) 0%, rgba(221, 214, 254, 0.12) 58%, transparent 75%);
+            animation: luOrbFloat2 26s ease-in-out infinite;
+        }
+
+        .lu-orb-3 {
+            width: 480px;
+            height: 480px;
+            bottom: -150px;
+            left: 28%;
+            background: radial-gradient(circle, rgba(165, 243, 252, 0.48) 0%, rgba(207, 250, 254, 0.14) 58%, transparent 75%);
+            animation: luOrbFloat3 24s ease-in-out infinite;
+        }
+
         .lu-canvas-waves {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             overflow: hidden;
-            opacity: 0.45;
+            opacity: 0.34;
         }
 
-        main, nav, footer, .lu-alerts-wrap {
+        main, nav, footer, .lu-alerts-wrap, .lu-mobile-dock {
             position: relative;
             z-index: 1;
         }
 
         /* ==========================================
-           TOP NAVIGATION BAR (Monochrome Black)
+           TOP NAVIGATION BAR (Smoked Liquid Glass)
         ========================================== */
         .lu-navbar {
-            background-color: var(--lu-black);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 0.85rem 0;
+            background: linear-gradient(180deg, rgba(14, 18, 28, 0.86) 0%, rgba(12, 16, 25, 0.78) 100%);
+            backdrop-filter: var(--lg-blur-heavy);
+            -webkit-backdrop-filter: var(--lg-blur-heavy);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 30px rgba(10, 14, 24, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+            padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0 0.75rem;
+            z-index: 1040;
+            view-transition-name: lu-navbar;
         }
 
         .lu-brand {
             font-family: 'Jost', sans-serif;
             font-weight: 700;
-            font-size: 1.35rem;
+            font-size: 1.32rem;
             letter-spacing: -0.03em;
             color: var(--lu-white) !important;
             text-decoration: none;
@@ -96,47 +163,65 @@
             justify-content: center;
             width: 34px;
             height: 34px;
-            border-radius: 10px;
-            background: var(--lu-white);
+            border-radius: 11px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.76));
             color: var(--lu-black);
             font-family: 'Jost', sans-serif;
             font-weight: 800;
             font-size: 0.95rem;
             letter-spacing: -1px;
+            box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2), inset 0 1px 0 #ffffff;
         }
 
         .lu-navbar .nav-link {
             font-family: 'DM Sans', sans-serif;
             font-weight: 500;
             font-size: 0.92rem;
-            color: rgba(255, 255, 255, 0.68);
-            padding: 0.5rem 0.9rem !important;
-            border-radius: 10px;
-            transition: all 0.18s ease;
+            color: rgba(255, 255, 255, 0.76);
+            padding: 0.5rem 0.95rem !important;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: color 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .lu-navbar .nav-link:hover {
             color: var(--lu-white);
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.16);
         }
 
         .lu-navbar .nav-link.active {
             color: var(--lu-black) !important;
-            background: var(--lu-white);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.88));
+            border-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 #ffffff;
             font-weight: 600;
         }
 
+        .lu-navbar .nav-link:active {
+            transform: scale(0.95);
+        }
+
         .lu-navbar .navbar-toggler {
-            border: 1px solid rgba(255,255,255,0.22);
-            border-radius: 10px;
-            padding: 0.4rem 0.65rem;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 0.42rem 0.65rem;
+            min-width: 42px;
+            min-height: 42px;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .lu-navbar .navbar-toggler[aria-expanded="true"] {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.5);
         }
 
         .lu-navbar .navbar-toggler-icon {
             filter: invert(1);
         }
 
-        /* Monogram Avatar (Screen 6 inspired) */
+        /* Monogram Avatar */
         .avatar-circle {
             width: 38px;
             height: 38px;
@@ -147,10 +232,11 @@
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             font-size: 0.9rem;
-            background: #a3a3a3;
+            background: linear-gradient(145deg, rgba(148, 163, 184, 0.82), rgba(100, 116, 139, 0.72));
             color: var(--lu-white);
             object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.38);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
         .lu-avatar-lg {
@@ -163,60 +249,121 @@
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             font-size: 2.1rem;
-            background: #9e9e9e;
+            background: linear-gradient(145deg, rgba(148, 163, 184, 0.85), rgba(100, 116, 139, 0.72));
             color: var(--lu-white);
             object-fit: cover;
-            border: 3px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
         }
 
         /* ==========================================
-           CORE CARDS & SURFACES
+           LIQUID GLASS CORE CARDS & SURFACES
         ========================================== */
         .card-custom, .lu-card {
-            background: var(--lu-white);
-            border: 1px solid rgba(10, 10, 10, 0.07);
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            background: var(--lg-surface);
+            backdrop-filter: var(--lg-blur);
+            -webkit-backdrop-filter: var(--lg-blur);
+            border: var(--lg-border);
+            border-radius: 26px;
+            box-shadow: var(--lg-shadow);
             overflow: hidden;
+            position: relative;
         }
 
         .lu-ink-card {
-            background: var(--lu-white);
-            border: 1.5px solid var(--lu-border-ink);
-            border-radius: 16px;
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.5) 100%);
+            backdrop-filter: blur(16px) saturate(175%);
+            -webkit-backdrop-filter: blur(16px) saturate(175%);
+            border: 1.25px solid rgba(15, 23, 42, 0.16);
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
         .lu-ink-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border-color: rgba(15, 23, 42, 0.34);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.64) 100%);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96);
         }
 
-        /* Curved Dark Hero Header (Screens 3, 5, 6) */
-        .lu-dark-hero {
-            background: var(--lu-black);
+        /* Smoked Obsidian Liquid Glass Heroes & Headers */
+        .lu-dark-hero,
+        .lu-dark-curved-top,
+        .lu-card > .bg-dark {
+            background: var(--lg-dark-surface) !important;
+            backdrop-filter: var(--lg-blur-heavy);
+            -webkit-backdrop-filter: var(--lg-blur-heavy);
             color: var(--lu-white);
-            border-radius: 26px;
             position: relative;
             overflow: hidden;
+            box-shadow: var(--lg-dark-shadow);
+        }
+
+        .lu-dark-hero {
+            border-radius: 26px;
+            border: var(--lg-dark-border);
         }
 
         .lu-dark-curved-top {
-            background: var(--lu-black);
-            color: var(--lu-white);
-            position: relative;
-            border-radius: 24px 24px 36px 36px;
-            overflow: hidden;
+            border-radius: 25px 25px 36px 36px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        /* Floating seam pill (Screen 6: "10 Courses you're enrolled in") */
+        /* Specular Liquid Glass Sheen Across Dark Glass Headers */
+        .lu-dark-hero::before,
+        .lu-dark-curved-top::before,
+        .lu-card > .bg-dark::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -20%;
+            width: 140%;
+            height: 55%;
+            background: radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.15) 0%, rgba(147, 197, 253, 0.07) 42%, transparent 72%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .lu-dark-hero > *,
+        .lu-dark-curved-top > *,
+        .lu-card > .bg-dark > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Frosted Inner Panels (automatically glassifies bg-white / bg-light inside cards) */
+        .lu-card .bg-white {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 255, 0.8) 100%) !important;
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        }
+
+        .lu-card .bg-dark .bg-white,
+        .lu-card .lu-dark-curved-top .bg-white {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(242, 246, 255, 0.92) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24), inset 0 1.5px 0 #ffffff;
+        }
+
+        .lu-card .bg-light {
+            background: linear-gradient(145deg, rgba(248, 250, 252, 0.76) 0%, rgba(241, 245, 249, 0.56) 100%) !important;
+            backdrop-filter: blur(14px) saturate(165%);
+            -webkit-backdrop-filter: blur(14px) saturate(165%);
+            border-color: rgba(15, 23, 42, 0.12) !important;
+        }
+
+        /* Floating Liquid Glass Seam Pill */
         .lu-seam-pill {
-            background: var(--lu-white);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.72) 100%);
+            backdrop-filter: var(--lg-blur-heavy);
+            -webkit-backdrop-filter: var(--lg-blur-heavy);
             color: var(--lu-black);
-            border: 1px solid rgba(10, 10, 10, 0.08);
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
             padding: 0.75rem 1.65rem;
             font-family: 'Jost', sans-serif;
             font-weight: 600;
@@ -228,7 +375,7 @@
             margin-top: -1.6rem;
         }
 
-        /* Black Square Category / Quick-Action Tiles (Screen 3) */
+        /* Smoked Liquid Glass Quick-Action Square Tiles */
         .lu-square-tile-wrap {
             display: flex;
             flex-direction: column;
@@ -236,7 +383,7 @@
             text-decoration: none;
             color: var(--lu-ink);
             gap: 0.5rem;
-            transition: transform 0.18s ease;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lu-square-tile-wrap:hover {
@@ -247,33 +394,43 @@
         .lu-square-tile {
             width: 72px;
             height: 72px;
-            border-radius: 18px;
-            background: var(--lu-black);
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(20, 26, 40, 0.9) 0%, rgba(10, 14, 22, 0.82) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             color: var(--lu-white);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.65rem;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
-            transition: background 0.18s ease, box-shadow 0.18s ease;
+            box-shadow: 0 10px 22px rgba(12, 16, 28, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.22s ease;
         }
 
         .lu-square-tile-wrap:hover .lu-square-tile {
-            background: var(--lu-charcoal);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.88) 100%);
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 14px 28px rgba(12, 16, 28, 0.26), inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+        }
+
+        .lu-square-tile-wrap:active .lu-square-tile {
+            transform: scale(0.94);
         }
 
         .lu-square-tile-sm {
             width: 52px;
             height: 52px;
-            border-radius: 14px;
-            background: var(--lu-black);
+            border-radius: 15px;
+            background: linear-gradient(145deg, rgba(20, 26, 40, 0.9) 0%, rgba(10, 14, 22, 0.82) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             color: var(--lu-white);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 1.3rem;
             flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(12, 16, 28, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
         .lu-tile-label {
@@ -284,11 +441,13 @@
             line-height: 1.2;
         }
 
-        /* Horizontal Ink-Bordered Course/Deck Row (Screens 3, 5, 6) */
+        /* Horizontal Liquid Glass List Rows */
         .lu-list-row {
-            background: var(--lu-white);
-            border: 1.5px solid var(--lu-border-ink);
-            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.52) 100%);
+            backdrop-filter: blur(16px) saturate(175%);
+            -webkit-backdrop-filter: blur(16px) saturate(175%);
+            border: 1.25px solid rgba(15, 23, 42, 0.16);
+            border-radius: 16px;
             padding: 0.95rem 1.15rem;
             display: flex;
             align-items: center;
@@ -296,98 +455,116 @@
             gap: 1rem;
             text-decoration: none;
             color: var(--lu-ink);
-            transition: all 0.18s ease;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lu-list-row:hover {
-            background: #fafafa;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 100%);
+            border-color: rgba(15, 23, 42, 0.36);
             transform: translateX(3px);
             color: var(--lu-black);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
         }
 
         .lu-play-circle {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            border: 1.75px solid var(--lu-black);
+            border: 1.5px solid rgba(15, 23, 42, 0.3);
+            background: rgba(255, 255, 255, 0.75);
             color: var(--lu-black);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.95rem;
             flex-shrink: 0;
+            box-shadow: inset 0 1px 0 #ffffff;
             transition: all 0.18s ease;
         }
 
         .lu-list-row:hover .lu-play-circle,
         a:hover > .lu-play-circle {
             background: var(--lu-black);
+            border-color: var(--lu-black);
             color: var(--lu-white);
+            transform: scale(1.06);
         }
 
         /* ==========================================
-           BUTTONS (Screens 1, 2, 4)
+           LIQUID GLASS BUTTONS
         ========================================== */
         .btn-primary-custom, .lu-btn-black {
-            background: var(--lu-black);
+            background: linear-gradient(145deg, rgba(18, 24, 38, 0.92) 0%, rgba(10, 14, 22, 0.86) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: var(--lu-white) !important;
-            border: 1.5px solid var(--lu-black);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             letter-spacing: 0.01em;
             padding: 0.65rem 1.35rem;
-            border-radius: 12px;
-            transition: all 0.18s ease;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(10, 14, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .btn-primary-custom:hover, .lu-btn-black:hover {
-            background: var(--lu-charcoal);
-            border-color: var(--lu-charcoal);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.92) 100%);
+            border-color: rgba(255, 255, 255, 0.28);
             color: var(--lu-white) !important;
-            transform: translateY(-1px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(10, 14, 24, 0.26), inset 0 1.5px 0 rgba(255, 255, 255, 0.3);
         }
 
         .btn-primary-custom:disabled, .btn-primary-custom.disabled,
         .lu-btn-black:disabled, .lu-btn-black.disabled {
-            background: #a3a3a3;
-            border-color: #a3a3a3;
-            opacity: 0.7;
+            background: rgba(148, 163, 184, 0.65);
+            border-color: rgba(255, 255, 255, 0.3);
+            opacity: 0.72;
             pointer-events: none;
         }
 
         .lu-btn-outline, .btn-outline-secondary, .btn-outline-primary {
-            background: var(--lu-white);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5)) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: var(--lu-black) !important;
-            border: 1.5px solid var(--lu-border-ink) !important;
+            border: 1.25px solid rgba(15, 23, 42, 0.28) !important;
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             padding: 0.6rem 1.25rem;
-            border-radius: 12px;
-            transition: all 0.18s ease;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lu-btn-outline:hover, .btn-outline-secondary:hover, .btn-outline-primary:hover {
-            background: var(--lu-black) !important;
+            background: linear-gradient(145deg, rgba(18, 24, 38, 0.92), rgba(10, 14, 22, 0.88)) !important;
             color: var(--lu-white) !important;
-            border-color: var(--lu-black) !important;
+            border-color: rgba(15, 23, 42, 0.9) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(10, 14, 24, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
         .lu-btn-white {
-            background: var(--lu-white);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.84));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: var(--lu-black) !important;
-            border: 1.5px solid var(--lu-white);
+            border: 1px solid rgba(255, 255, 255, 0.95);
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             padding: 0.6rem 1.25rem;
-            border-radius: 12px;
-            transition: all 0.18s ease;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16), inset 0 1px 0 #ffffff;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lu-btn-white:hover {
-            background: #e5e5e5;
-            border-color: #e5e5e5;
+            background: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
             color: var(--lu-black) !important;
         }
 
@@ -399,13 +576,15 @@
         }
 
         /* ==========================================
-           BADGES & ROLE PILLS
+           GLASS BADGES & ROLE PILLS
         ========================================== */
         .badge-role-instructor,
         .badge-role-student {
-            background-color: var(--lu-white);
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             color: var(--lu-black);
-            border: 1.5px solid var(--lu-black);
+            border: 1px solid rgba(15, 23, 42, 0.2);
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             font-size: 0.78rem;
@@ -416,30 +595,34 @@
 
         .lu-navbar .badge-role-instructor,
         .lu-navbar .badge-role-student {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             color: var(--lu-white);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.26);
         }
 
         .lu-pill-dark {
-            background: var(--lu-black);
+            background: linear-gradient(145deg, rgba(18, 24, 38, 0.9), rgba(10, 14, 22, 0.82));
             color: var(--lu-white);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 999px;
-            padding: 0.32rem 0.8rem;
+            padding: 0.32rem 0.82rem;
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             font-size: 0.78rem;
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         .lu-pill-outline {
-            background: var(--lu-white);
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             color: var(--lu-black);
-            border: 1.5px solid var(--lu-black);
+            border: 1.25px solid rgba(15, 23, 42, 0.28);
             border-radius: 999px;
-            padding: 0.28rem 0.75rem;
+            padding: 0.28rem 0.78rem;
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             font-size: 0.78rem;
@@ -449,9 +632,11 @@
         }
 
         .lu-pill-soft {
-            background: var(--lu-surface-soft);
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             color: var(--lu-charcoal);
-            border: 1px solid var(--lu-border-soft);
+            border: 1px solid rgba(15, 23, 42, 0.1);
             border-radius: 999px;
             padding: 0.28rem 0.75rem;
             font-weight: 600;
@@ -462,28 +647,32 @@
         }
 
         /* ==========================================
-           MONOCHROME FORM CONTROLS & SEARCH BAR
+           GLASS FORM CONTROLS & SEARCH BAR
         ========================================== */
         .form-control, .form-select {
-            border: 1.5px solid #d4d4d4;
-            border-radius: 12px;
+            border: 1.25px solid rgba(15, 23, 42, 0.16);
+            border-radius: 14px;
             padding: 0.65rem 0.95rem;
             font-size: 0.95rem;
             color: var(--lu-ink);
-            background-color: var(--lu-white);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            background-color: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
         }
 
         .form-control:focus, .form-select:focus {
             border-color: var(--lu-black);
-            box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.1);
+            background-color: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 0 0 3.5px rgba(15, 23, 42, 0.1);
             outline: none;
         }
 
         .input-group-text {
-            border: 1.5px solid #d4d4d4;
-            border-radius: 12px;
-            background-color: var(--lu-surface-soft);
+            border: 1.25px solid rgba(15, 23, 42, 0.16);
+            border-radius: 14px;
+            background-color: rgba(248, 250, 252, 0.72);
             color: var(--lu-ink);
         }
 
@@ -493,47 +682,51 @@
         }
 
         .form-check-input:focus {
-            box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.12);
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
             border-color: var(--lu-black);
         }
 
-        /* White Search Input on Black Header (Screen 3) */
         .lu-search-bar {
-            background: var(--lu-white);
-            border-radius: 14px;
-            padding: 0.35rem 0.5rem 0.35rem 1rem;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 0.35rem 0.45rem 0.35rem 1rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2), inset 0 1px 0 #ffffff;
         }
 
         .lu-search-bar input {
             border: none !important;
             box-shadow: none !important;
             padding: 0.45rem 0.25rem;
-            background: transparent;
+            background: transparent !important;
+            backdrop-filter: none !important;
             color: var(--lu-black);
             font-size: 0.95rem;
         }
 
         .lu-search-bar input::placeholder {
-            color: #8a8a8a;
+            color: #64748b;
         }
 
         /* ==========================================
-           PROGRESS BARS & RING (Screens 5 & 6)
+           PROGRESS BARS & RING
         ========================================== */
         .lu-progress {
-            height: 7px;
-            background-color: #e5e5e5;
+            height: 8px;
+            background-color: rgba(15, 23, 42, 0.1);
             border-radius: 999px;
             overflow: hidden;
         }
 
         .lu-progress .progress-bar {
-            background-color: var(--lu-black);
+            background: linear-gradient(90deg, #0f172a, #334155);
             border-radius: 999px;
+            transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lu-ring-wrap {
@@ -559,33 +752,48 @@
             color: var(--lu-black);
         }
 
+        .lu-ring-progress {
+            transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         /* ==========================================
-           TABLES, DROPDOWNS & ALERTS
+           TABLES, DROPDOWNS & ALERTS (FROSTED)
         ========================================== */
         .dropdown-menu {
-            border: 1.5px solid var(--lu-border-ink) !important;
-            border-radius: 16px !important;
-            padding: 0.4rem;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14) !important;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.86)) !important;
+            backdrop-filter: var(--lg-blur-heavy);
+            -webkit-backdrop-filter: var(--lg-blur-heavy);
+            border: 1px solid rgba(255, 255, 255, 0.9) !important;
+            border-radius: 18px !important;
+            padding: 0.45rem;
+            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.08) !important;
         }
 
         .dropdown-item {
-            border-radius: 10px;
+            border-radius: 11px;
             font-weight: 500;
             color: var(--lu-ink);
+            transition: background 0.16s ease, transform 0.14s ease;
         }
 
         .dropdown-item:hover {
-            background: var(--lu-surface-soft);
+            background: rgba(15, 23, 42, 0.07);
             color: var(--lu-black);
         }
 
         .lu-alert {
-            background: var(--lu-white);
-            border: 1.5px solid var(--lu-black);
-            border-left-width: 5px;
-            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
+            backdrop-filter: var(--lg-blur);
+            -webkit-backdrop-filter: var(--lg-blur);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-left: 5px solid var(--lu-black);
+            border-radius: 16px;
             color: var(--lu-black);
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+        }
+
+        .table-responsive {
+            -webkit-overflow-scrolling: touch;
         }
 
         .table thead th {
@@ -595,20 +803,22 @@
             text-transform: uppercase;
             font-size: 0.74rem;
             color: var(--lu-gray-muted);
-            border-bottom: 1.5px solid var(--lu-border-ink);
-            background: var(--lu-surface-soft);
+            border-bottom: 1.5px solid rgba(15, 23, 42, 0.18);
+            background: rgba(248, 250, 252, 0.65);
         }
 
         /* ==========================================
-           MONOCHROME FOOTER
+           LIQUID GLASS FOOTER
         ========================================== */
         footer {
             margin-top: auto;
-            background-color: var(--lu-white);
-            border-top: 1px solid rgba(10, 10, 10, 0.08);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.82));
+            backdrop-filter: var(--lg-blur);
+            -webkit-backdrop-filter: var(--lg-blur);
+            border-top: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
-        /* Utility text overrides for crisp monochrome cohesion */
         .text-primary {
             color: var(--lu-black) !important;
         }
@@ -618,18 +828,95 @@
         }
 
         /* ==========================================
+           MOBILE FLOATING LIQUID GLASS BOTTOM DOCK
+        ========================================== */
+        .lu-mobile-dock {
+            display: none;
+        }
+
+        @media (max-width: 767.98px) {
+            body.lu-has-dock {
+                padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .lu-mobile-dock {
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                position: fixed;
+                left: max(12px, env(safe-area-inset-left, 12px));
+                right: max(12px, env(safe-area-inset-right, 12px));
+                bottom: max(12px, env(safe-area-inset-bottom, 12px));
+                max-width: 440px;
+                margin: 0 auto;
+                padding: 0.42rem 0.45rem;
+                border-radius: 24px;
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(241, 245, 249, 0.68) 100%);
+                backdrop-filter: blur(28px) saturate(210%);
+                -webkit-backdrop-filter: blur(28px) saturate(210%);
+                border: 1px solid rgba(255, 255, 255, 0.92);
+                box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 #ffffff;
+                z-index: 1035;
+            }
+
+            .lu-dock-item {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.12rem;
+                padding: 0.42rem 0.25rem;
+                min-height: 48px;
+                border-radius: 18px;
+                text-decoration: none;
+                color: var(--lu-gray-dark);
+                font-family: 'Jost', sans-serif;
+                font-size: 0.68rem;
+                font-weight: 600;
+                transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .lu-dock-item i {
+                font-size: 1.15rem;
+                line-height: 1;
+            }
+
+            .lu-dock-item.active {
+                background: linear-gradient(145deg, rgba(16, 21, 33, 0.92), rgba(10, 14, 22, 0.86));
+                color: #ffffff;
+                box-shadow: 0 6px 16px rgba(10, 14, 24, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            }
+
+            .lu-dock-item:active {
+                transform: scale(0.92);
+            }
+        }
+
+        /* ==========================================
            ANIMATIONS & MICRO-INTERACTIONS
         ========================================== */
         @view-transition {
             navigation: auto;
         }
 
-        .lu-navbar {
-            view-transition-name: lu-navbar;
-        }
-
         main {
             view-transition-name: lu-main;
+        }
+
+        @keyframes luOrbFloat1 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(42px, 34px, 0) scale(1.08); }
+        }
+
+        @keyframes luOrbFloat2 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-44px, 28px, 0) scale(1.06); }
+        }
+
+        @keyframes luOrbFloat3 {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(30px, -32px, 0) scale(1.07); }
         }
 
         @keyframes luFadeUp {
@@ -643,7 +930,6 @@
             }
         }
 
-        /* Directional Page Switch & Back-Navigation Animations */
         @keyframes luPageEnterForward {
             from {
                 opacity: 0;
@@ -706,19 +992,18 @@
             pointer-events: none;
         }
 
-        /* Sleek Top Monochrome Navigation Progress Bar */
         #luRouteProgress {
             position: fixed;
             top: 0;
             left: 0;
             height: 3px;
             width: 0%;
-            background: linear-gradient(90deg, #ffffff 0%, #a3a3a3 100%);
+            background: linear-gradient(90deg, #ffffff 0%, #93c5fd 55%, #ffffff 100%);
             z-index: 2000;
             opacity: 0;
             pointer-events: none;
             transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 10px rgba(147, 197, 253, 0.7);
         }
 
         #luRouteProgress.lu-bar-active {
@@ -726,7 +1011,6 @@
             width: 78%;
         }
 
-        /* Tactile Monochrome Ripple Wave on Button / Tile / Row Clicks */
         .lu-ripple-host {
             position: relative;
             overflow: hidden;
@@ -758,10 +1042,9 @@
         }
 
         .lu-ripple-dark {
-            background: rgba(10, 10, 10, 0.18);
+            background: rgba(15, 23, 42, 0.18);
         }
 
-        /* Back-Arrow Glide Micro-Interaction */
         a .bi-arrow-left, button .bi-arrow-left {
             display: inline-block;
             transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -771,7 +1054,6 @@
             transform: translateX(-4px);
         }
 
-        /* Spring Physics on Switches, Checkboxes & Role Cards */
         @keyframes luSwitchPop {
             0% { transform: scale(1); }
             45% { transform: scale(1.018); }
@@ -794,16 +1076,6 @@
             animation: luSwitchPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        /* Tactile Nav Tab Switching */
-        .lu-navbar .nav-link {
-            transition: color 0.18s ease, background-color 0.2s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .lu-navbar .nav-link:active {
-            transform: scale(0.95);
-        }
-
-        /* Submitting Button Feedback */
         @keyframes luBtnSpin {
             to { transform: rotate(360deg); }
         }
@@ -870,7 +1142,7 @@
             will-change: transform;
         }
 
-        .lu-card, .lu-onboard-card {
+        .lu-card, .lu-onboard-card, .lu-auth-card {
             animation: luFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
@@ -902,7 +1174,7 @@
         }
 
         .lu-bell-btn:hover {
-            background: rgba(255, 255, 255, 0.2) !important;
+            background: rgba(255, 255, 255, 0.22) !important;
             transform: translateY(-1px);
         }
 
@@ -924,40 +1196,6 @@
             transform: translateY(0) scale(0.96) !important;
         }
 
-        .lu-square-tile {
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.22s ease;
-        }
-
-        .lu-square-tile-wrap:hover .lu-square-tile {
-            transform: translateY(-3px) scale(1.03);
-        }
-
-        .lu-square-tile-wrap:active .lu-square-tile {
-            transform: scale(0.95);
-        }
-
-        .lu-ring-progress {
-            transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .lu-progress .progress-bar {
-            transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .lu-navbar {
-            z-index: 1040;
-        }
-
-        .lu-navbar .navbar-toggler {
-            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .lu-navbar .navbar-toggler[aria-expanded="true"] {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.5);
-        }
-
-        /* Scroll-reveal progressive enhancement */
         .lu-reveal {
             opacity: 0;
             transform: translateY(18px);
@@ -970,7 +1208,7 @@
         }
 
         /* ==========================================
-           MOBILE RESPONSIVE ENHANCEMENTS
+           CROSS-DEVICE MOBILE & TABLET RESPONSIVENESS
         ========================================== */
         @media (max-width: 991.98px) {
             .lu-navbar .navbar-collapse {
@@ -993,11 +1231,10 @@
                 justify-content: space-between;
                 padding: 0.55rem 0.8rem !important;
                 border-radius: 14px;
-                background: rgba(255, 255, 255, 0.08);
-                border: 1px solid rgba(255, 255, 255, 0.16);
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.18);
             }
 
-            /* Keep mobile profile dropdown inline & full-width so it NEVER clips off-screen */
             .lu-navbar .lu-profile-menu {
                 position: static !important;
                 inset: auto !important;
@@ -1006,27 +1243,47 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 margin-top: 0.65rem !important;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22) !important;
             }
 
             .lu-navbar .lu-profile-menu .dropdown-item {
-                padding: 0.65rem 0.85rem;
+                padding: 0.68rem 0.85rem;
                 font-size: 0.95rem;
             }
         }
 
+        /* Prevent iOS Safari input auto-zoom & ensure comfortable touch targets */
+        @media (max-width: 767.98px) {
+            input.form-control,
+            select.form-select,
+            textarea.form-control,
+            .lu-search-bar input {
+                font-size: 16px !important;
+            }
+
+            .lu-orb {
+                filter: blur(56px);
+                opacity: 0.58;
+            }
+        }
+
         @media (max-width: 575.98px) {
+            .container {
+                padding-left: max(0.9rem, env(safe-area-inset-left, 0.9rem));
+                padding-right: max(0.9rem, env(safe-area-inset-right, 0.9rem));
+            }
+
             main.py-4 {
                 padding-top: 1rem !important;
                 padding-bottom: 1.5rem !important;
             }
 
             .lu-card, .card-custom {
-                border-radius: 20px;
+                border-radius: 22px;
             }
 
             .lu-dark-curved-top {
-                border-radius: 20px 20px 26px 26px;
+                border-radius: 21px 21px 28px 28px;
             }
 
             .lu-seam-pill {
@@ -1037,7 +1294,7 @@
                 padding: 0.75rem 1.1rem;
                 font-size: 0.85rem;
                 width: 100%;
-                max-width: 310px;
+                max-width: 320px;
                 margin-left: auto;
                 margin-right: auto;
             }
@@ -1049,12 +1306,12 @@
             .lu-square-tile {
                 width: 60px;
                 height: 60px;
-                border-radius: 15px;
-                font-size: 1.4rem;
+                border-radius: 16px;
+                font-size: 1.38rem;
             }
 
             .lu-tile-label {
-                font-size: 0.76rem;
+                font-size: 0.75rem;
             }
 
             .lu-list-row {
@@ -1063,7 +1320,7 @@
             }
 
             .lu-btn-black, .lu-btn-outline, .lu-btn-white, .btn-primary-custom {
-                min-height: 42px;
+                min-height: 44px;
             }
 
             .lu-ring-wrap {
@@ -1080,7 +1337,6 @@
             }
 
             .lu-search-bar input {
-                font-size: 0.88rem;
                 min-width: 0;
             }
         }
@@ -1100,18 +1356,25 @@
     </style>
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="{% if user.is_authenticated %}lu-has-dock{% endif %}">
     <!-- Top Route Switch Progress Bar -->
     <div id="luRouteProgress" aria-hidden="true"></div>
 
-    <!-- Subtle Organic Contour Wave Backdrop (Inspired by Learn Up Canvas) -->
+    <!-- Ambient Liquid Glass Light Orbs -->
+    <div class="lu-liquid-backdrop" aria-hidden="true">
+        <div class="lu-orb lu-orb-1"></div>
+        <div class="lu-orb lu-orb-2"></div>
+        <div class="lu-orb lu-orb-3"></div>
+    </div>
+
+    <!-- Subtle Organic Contour Wave Backdrop -->
     <div class="lu-canvas-waves" aria-hidden="true">
         <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M1120 -40C1060 90 1240 160 1160 280C1080 400 1320 420 1480 340" stroke="#1a1a1a" stroke-width="1.2" stroke-opacity="0.22"/>
-            <path d="M1190 -50C1140 80 1320 140 1240 260C1160 380 1370 430 1500 370" stroke="#1a1a1a" stroke-width="1" stroke-opacity="0.16"/>
-            <path d="M-60 440C90 360 180 490 95 610C10 730 170 790 260 920" stroke="#1a1a1a" stroke-width="1.2" stroke-opacity="0.22"/>
-            <path d="M-80 510C55 430 135 550 55 660C-25 770 115 840 190 940" stroke="#1a1a1a" stroke-width="1" stroke-opacity="0.15"/>
-            <path d="M980 940C1060 800 1220 820 1290 730C1360 640 1430 690 1490 640" stroke="#1a1a1a" stroke-width="1.2" stroke-opacity="0.18"/>
+            <path d="M1120 -40C1060 90 1240 160 1160 280C1080 400 1320 420 1480 340" stroke="#0f172a" stroke-width="1.2" stroke-opacity="0.22"/>
+            <path d="M1190 -50C1140 80 1320 140 1240 260C1160 380 1370 430 1500 370" stroke="#0f172a" stroke-width="1" stroke-opacity="0.16"/>
+            <path d="M-60 440C90 360 180 490 95 610C10 730 170 790 260 920" stroke="#0f172a" stroke-width="1.2" stroke-opacity="0.22"/>
+            <path d="M-80 510C55 430 135 550 55 660C-25 770 115 840 190 940" stroke="#0f172a" stroke-width="1" stroke-opacity="0.15"/>
+            <path d="M980 940C1060 800 1220 820 1290 730C1360 640 1430 690 1490 640" stroke="#0f172a" stroke-width="1.2" stroke-opacity="0.18"/>
         </svg>
     </div>
 
@@ -1126,7 +1389,7 @@
             <div class="d-flex align-items-center gap-2 d-lg-none">
                 {% if user.is_authenticated %}
                     <!-- Quick Notification Bell on Mobile Top Bar -->
-                    <a href="{% url 'reminders' %}" class="btn lu-bell-btn position-relative rounded-circle p-0 d-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); color: #fff;" title="Practice Reminders & Alerts" aria-label="Practice Reminders and Alerts">
+                    <a href="{% url 'reminders' %}" class="btn lu-bell-btn position-relative rounded-circle p-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18);" title="Practice Reminders & Alerts" aria-label="Practice Reminders and Alerts">
                         <i class="bi bi-bell-fill"></i>
                         {% if unread_notifications_count > 0 %}
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-white text-dark border border-dark" style="font-size: 0.65rem;">
@@ -1178,7 +1441,7 @@
                 <div class="lu-nav-user d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 gap-lg-3">
                     {% if user.is_authenticated %}
                         <!-- Desktop Notification Bell -->
-                        <a href="{% url 'reminders' %}" class="btn lu-bell-btn position-relative rounded-circle p-0 d-none d-lg-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); color: #fff;" title="Practice Reminders & Alerts" aria-label="Practice Reminders and Alerts">
+                        <a href="{% url 'reminders' %}" class="btn lu-bell-btn position-relative rounded-circle p-0 d-none d-lg-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18);" title="Practice Reminders & Alerts" aria-label="Practice Reminders and Alerts">
                             <i class="bi bi-bell-fill"></i>
                             {% if unread_notifications_count > 0 %}
                                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-white text-dark border border-dark" style="font-size: 0.65rem;">
@@ -1198,7 +1461,7 @@
                             </span>
                         {% endif %}
 
-                        <!-- Profile Dropdown (inline full-width on mobile, right-aligned popover on desktop) -->
+                        <!-- Profile Dropdown -->
                         <div class="dropdown">
                             <button class="btn btn-link lu-profile-trigger text-decoration-none p-0 d-flex align-items-center gap-2 dropdown-toggle text-white" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
                                 <span class="d-inline-flex align-items-center gap-2 text-truncate">
@@ -1249,7 +1512,7 @@
                         </div>
                     {% else %}
                         <div class="d-flex gap-2 w-100 w-lg-auto">
-                            <a href="{% url 'login' %}" class="btn btn-sm px-3 py-2 fw-semibold text-white flex-fill flex-lg-grow-0 text-center" style="border: 1.5px solid rgba(255,255,255,0.45); border-radius: 10px; font-family: 'Jost', sans-serif;">
+                            <a href="{% url 'login' %}" class="btn btn-sm px-3 py-2 fw-semibold text-white flex-fill flex-lg-grow-0 text-center" style="border: 1.5px solid rgba(255,255,255,0.42); background: rgba(255,255,255,0.08); border-radius: 12px; font-family: 'Jost', sans-serif;">
                                 Log In
                             </a>
                             <a href="{% url 'register' %}" class="lu-btn-white btn-sm px-3 py-2 text-decoration-none flex-fill flex-lg-grow-0 text-center">
@@ -1307,6 +1570,34 @@
             </div>
         </div>
     </footer>
+
+    <!-- Floating Liquid Glass Bottom Dock for Mobile Phones -->
+    {% if user.is_authenticated %}
+        {% with current_url=request.resolver_match.url_name|default:'' %}
+        <nav class="lu-mobile-dock" aria-label="Mobile Quick Navigation">
+            <a href="{% url 'role_dashboard' %}" class="lu-dock-item {% if current_url == 'role_dashboard' or current_url == 'instructor_dashboard' or current_url == 'student_dashboard' %}active{% endif %}">
+                <i class="bi bi-grid-fill"></i>
+                <span>Home</span>
+            </a>
+            <a href="{% url 'deck_list' %}" class="lu-dock-item {% if 'deck' in current_url or 'question' in current_url or 'practice' in current_url %}active{% endif %}">
+                <i class="bi bi-stack"></i>
+                <span>Decks</span>
+            </a>
+            <a href="{% url 'analytics_dashboard' %}" class="lu-dock-item {% if 'analytics' in current_url %}active{% endif %}">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Stats</span>
+            </a>
+            <a href="{% url 'reminders' %}" class="lu-dock-item {% if 'reminders' in current_url %}active{% endif %}">
+                <i class="bi bi-bell-fill"></i>
+                <span>Alerts</span>
+            </a>
+            <a href="{% url 'profile' %}" class="lu-dock-item {% if 'profile' in current_url or 'account' in current_url %}active{% endif %}">
+                <i class="bi bi-person-fill"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        {% endwith %}
+    {% endif %}
 
     <!-- Bootstrap 5 Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -1404,7 +1695,6 @@
                 });
             }
 
-            // Determine incoming navigation direction (Back button vs Forward link)
             if (!reducedMotion) {
                 const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
                 let storedDir = null;
@@ -1420,7 +1710,6 @@
                 }
             }
 
-            // Handle browser Back/Forward bfcache restore smoothly
             window.addEventListener('pageshow', (event) => {
                 resetNavigationState();
                 if (event.persisted) {
@@ -1428,7 +1717,6 @@
                 }
             });
 
-            // Detect Back/Cancel links vs Forward switch links
             function isBackNavigationLink(anchor) {
                 if (anchor.dataset.nav === 'back') return true;
                 if (anchor.querySelector('.bi-arrow-left, .bi-chevron-left')) return true;
@@ -1455,7 +1743,6 @@
                     return;
                 }
                 if (dest.origin !== window.location.origin) return;
-                // Skip same-page hash jumps
                 if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash) return;
 
                 const dir = isBackNavigationLink(anchor) ? 'back' : 'forward';
@@ -1489,6 +1776,7 @@
                 '.lu-rubric-btn',
                 '.lu-play-circle',
                 '.lu-navbar .nav-link',
+                '.lu-dock-item',
                 '.lu-role-option'
             ].join(', ');
 
@@ -1509,6 +1797,7 @@
                 const isDarkSurface = host.classList.contains('lu-btn-black')
                     || host.classList.contains('btn-primary-custom')
                     || host.classList.contains('lu-square-tile')
+                    || (host.classList.contains('lu-dock-item') && host.classList.contains('active'))
                     || (host.classList.contains('nav-link') && !host.classList.contains('active'));
 
                 const wave = document.createElement('span');
@@ -1522,7 +1811,6 @@
                 wave.addEventListener('animationend', () => wave.remove(), { once: true });
             });
 
-            // Spring pop feedback when toggling switches or radio role cards
             document.addEventListener('change', (event) => {
                 if (reducedMotion) return;
                 const input = event.target;
@@ -1539,7 +1827,6 @@
                 }
             });
 
-            // Subtle tactile loading indicator on form submit buttons
             document.addEventListener('submit', (event) => {
                 if (reducedMotion || event.defaultPrevented) return;
                 const form = event.target;

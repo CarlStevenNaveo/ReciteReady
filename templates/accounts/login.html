@@ -5,10 +5,12 @@
 {% block extra_css %}
 <style>
     .lu-auth-card {
-        background: #ffffff;
+        background: var(--lg-surface);
+        backdrop-filter: var(--lg-blur);
+        -webkit-backdrop-filter: var(--lg-blur);
         border-radius: 28px;
-        border: 1px solid rgba(10, 10, 10, 0.08);
-        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.09);
+        border: var(--lg-border);
+        box-shadow: var(--lg-shadow);
         overflow: hidden;
         position: relative;
     }
