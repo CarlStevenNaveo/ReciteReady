@@ -86,7 +86,7 @@
                                     <span>{{ partial_count }} attempts</span>
                                 </div>
                                 <div class="lu-progress">
-                                    <div class="progress-bar" style="width: {% widthratio partial_count total_questions_attempted 100 %}%; background: #525252;"></div>
+                                    <div class="progress-bar" style="width: {% widthratio partial_count total_questions_attempted 100 %}%; opacity: 0.68;"></div>
                                 </div>
                             </div>
 
@@ -96,7 +96,7 @@
                                     <span>{{ needs_practice_count }} attempts</span>
                                 </div>
                                 <div class="lu-progress">
-                                    <div class="progress-bar" style="width: {% widthratio needs_practice_count total_questions_attempted 100 %}%; background: #a3a3a3;"></div>
+                                    <div class="progress-bar" style="width: {% widthratio needs_practice_count total_questions_attempted 100 %}%; opacity: 0.42;"></div>
                                 </div>
                             </div>
                         </div>
