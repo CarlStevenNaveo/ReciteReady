@@ -20,23 +20,27 @@
         color: #0a0a0a;
     }
     .lu-rubric-btn {
-        background: #ffffff;
-        border: 1.5px solid #171717;
-        border-radius: 16px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.52));
+        backdrop-filter: blur(14px) saturate(175%);
+        -webkit-backdrop-filter: blur(14px) saturate(175%);
+        border: 1.25px solid rgba(15, 23, 42, 0.22);
+        border-radius: 18px;
         padding: 1.1rem 0.9rem;
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 0.35rem;
-        color: #0a0a0a;
+        color: #0c1018;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .lu-rubric-btn:hover {
-        background: #0a0a0a;
+        background: linear-gradient(145deg, rgba(16, 21, 33, 0.92), rgba(10, 14, 22, 0.86));
+        border-color: rgba(255, 255, 255, 0.2);
         color: #ffffff;
         transform: translateY(-3px);
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+        box-shadow: 0 12px 26px rgba(10, 14, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .lu-rubric-btn:active {
         transform: scale(0.97);
@@ -184,7 +188,7 @@
             </div>
 
             <!-- Footer Session Link -->
-            <div class="d-flex justify-content-between align-items-center text-muted small px-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 text-muted small px-2">
                 <span><i class="bi bi-shuffle me-1"></i> Randomized oral sequence active</span>
                 <form method="post" action="{% url 'practice_results' practice_session.id %}" class="d-inline" onsubmit="return confirm('End this practice session early? Current progress will be scored.');">
                     {% csrf_token %}
@@ -369,5 +373,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', initSpeech);
+    window.addEventListener('pageshow', function() {
+        isSubmitting = false;
+        document.querySelectorAll('.lu-rubric-btn').forEach(btn => { btn.disabled = false; });
+    });
 </script>
 {% endblock %}
