@@ -19,6 +19,7 @@
         inset: 0;
         pointer-events: none;
         z-index: 0;
+        color: var(--lg-wave-stroke);
     }
     .lu-onboard-inner {
         position: relative;
@@ -28,14 +29,14 @@
         width: 24px;
         height: 6px;
         border-radius: 99px;
-        background: #0a0a0a;
+        background: var(--lg-text-primary);
         display: inline-block;
     }
     .lu-dot {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #bdbdbd;
+        background: var(--lg-border-color);
         display: inline-block;
     }
 </style>
@@ -50,14 +51,14 @@
             <div class="lu-onboard-card p-4 p-md-5 w-100 d-flex flex-column justify-content-between">
                 <!-- Organic Wave Lines Inside Card -->
                 <svg class="lu-wave-corner" viewBox="0 0 600 620" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M-20 40C70 110 170 40 240 -20" stroke="#111111" stroke-width="1.2" stroke-opacity="0.22"/>
-                    <path d="M410 -15C380 85 480 120 465 205C450 290 560 280 620 230" stroke="#111111" stroke-width="1.2" stroke-opacity="0.24"/>
-                    <path d="M460 -10C435 75 520 105 510 180C500 255 580 250 625 215" stroke="#111111" stroke-width="1" stroke-opacity="0.16"/>
-                    <path d="M-20 560C110 510 170 595 275 550C380 505 460 595 620 535" stroke="#111111" stroke-width="1.2" stroke-opacity="0.2"/>
+                    <path d="M-20 40C70 110 170 40 240 -20" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
+                    <path d="M410 -15C380 85 480 120 465 205C450 290 560 280 620 230" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.75"/>
+                    <path d="M460 -10C435 75 520 105 510 180C500 255 580 250 625 215" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+                    <path d="M-20 560C110 510 170 595 275 550C380 505 460 595 620 535" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.65"/>
                 </svg>
 
                 <div class="lu-onboard-inner">
-                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-dark text-white fw-bold mb-3" style="width: 46px; height: 46px; font-family: 'Jost', sans-serif; font-size: 1.2rem; letter-spacing: -1px;">
+                    <div class="lu-brand-mark mb-3" style="width: 46px; height: 46px; font-size: 1.2rem; border-radius: 14px;">
                         [ ]
                     </div>
                     <h1 class="display-5 fw-bold text-dark mb-2" style="line-height: 1.12;">
