@@ -34,12 +34,12 @@
                         <div class="d-flex flex-column flex-sm-row align-items-center gap-4 mb-4 pb-4 border-bottom">
                             <div>
                                 {% if user.profile_photo %}
-                                    <img id="avatarPreview" src="{{ user.profile_photo.url }}" alt="{{ user.username }}" class="lu-avatar-lg" style="border-color: #0a0a0a;">
+                                    <img id="avatarPreview" src="{{ user.profile_photo.url }}" alt="{{ user.username }}" class="lu-avatar-lg">
                                 {% else %}
                                     <div id="avatarFallback" class="lu-avatar-lg">
                                         {{ user.first_name|default:user.username|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
                                     </div>
-                                    <img id="avatarPreview" src="" alt="Avatar preview" class="lu-avatar-lg d-none" style="border-color: #0a0a0a;">
+                                    <img id="avatarPreview" src="" alt="Avatar preview" class="lu-avatar-lg d-none">
                                 {% endif %}
                             </div>
 

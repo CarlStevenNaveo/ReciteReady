@@ -19,6 +19,9 @@
         height: 128px;
         display: block;
     }
+    .lu-auth-wave-fill { fill: rgba(15, 23, 42, 0.34); }
+    .lu-auth-wave-line { stroke: var(--lg-border-strong); }
+    [data-theme="light"] .lu-auth-wave-fill { fill: rgba(20, 30, 48, 0.68); }
 </style>
 {% endblock %}
 
@@ -27,16 +30,16 @@
     <div class="row justify-content-center">
         <div class="col-md-7 col-lg-5">
             <div class="lu-auth-card">
-                <!-- Screen 2 Signature Fluid Black Wave Top -->
+                <!-- Signature Fluid Glass Wave Top -->
                 <svg class="lu-auth-wave-top" viewBox="0 0 440 130" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M0 0H390C345 18 330 48 310 62C285 80 245 55 205 64C155 75 130 112 75 112C35 112 18 118 0 124V0Z" fill="#0a0a0a"/>
-                    <path d="M402 0C362 24 352 58 326 75C296 95 254 68 214 78C164 90 135 124 76 124C38 124 18 127 0 130" stroke="#0a0a0a" stroke-width="1.5"/>
+                    <path class="lu-auth-wave-fill" d="M0 0H390C345 18 330 48 310 62C285 80 245 55 205 64C155 75 130 112 75 112C35 112 18 118 0 124V0Z"/>
+                    <path class="lu-auth-wave-line" d="M402 0C362 24 352 58 326 75C296 95 254 68 214 78C164 90 135 124 76 124C38 124 18 127 0 130" stroke-width="1.5"/>
                 </svg>
 
                 <div class="px-4 px-md-5 pb-5 pt-2">
                     <!-- Centered Brand Emblem (Screen 2) -->
                     <div class="text-center mb-4">
-                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-dark text-white fw-bold mb-2" style="width: 44px; height: 44px; font-family: 'Jost', sans-serif; font-size: 1.1rem; letter-spacing: -1px;">
+                        <div class="lu-brand-mark mb-2" style="width: 44px; height: 44px; font-size: 1.1rem; border-radius: 13px;">
                             [ ]
                         </div>
                         <h2 class="fw-bold text-dark mb-1">recite ready</h2>
@@ -88,7 +91,7 @@
                             <div class="input-group">
                                 <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
                                 {{ form.password }}
-                                <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword" style="border-radius: 0 12px 12px 0;">
+                                <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword" style="border-radius: 0 16px 16px 0;">
                                     <i class="bi bi-eye"></i>
                                 </button>
                             </div>

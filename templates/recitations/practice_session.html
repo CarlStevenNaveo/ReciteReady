@@ -8,22 +8,43 @@
         animation: pulse-ink 1.4s infinite;
     }
     @keyframes pulse-ink {
-        0% { box-shadow: 0 0 0 0 rgba(10, 10, 10, 0.55); }
-        70% { box-shadow: 0 0 0 12px rgba(10, 10, 10, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(10, 10, 10, 0); }
+        0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+        70% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+    [data-theme="light"] .recording-pulse {
+        animation: pulse-ink-light 1.4s infinite;
+    }
+    @keyframes pulse-ink-light {
+        0% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.45); }
+        70% { box-shadow: 0 0 0 12px rgba(15, 23, 42, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0); }
     }
     .question-prompt {
         font-family: 'Jost', sans-serif;
         font-size: clamp(1.18rem, 3.8vw, 1.55rem);
         font-weight: 700;
         line-height: 1.4;
-        color: #0a0a0a;
+        color: var(--lg-text-primary);
+    }
+    #timerBox {
+        border: 1.5px solid var(--lg-border-strong) !important;
+        background: var(--lg-glass-inner);
+        transition: all 0.25s ease;
+    }
+    #timerBox.lu-timer-urgent {
+        background: var(--lg-btn-primary-bg);
+        border-color: rgba(255, 255, 255, 0.9) !important;
+        box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+    }
+    #timerBox.lu-timer-urgent #timerDisplay {
+        color: var(--lg-btn-primary-text) !important;
     }
     .lu-rubric-btn {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.52));
-        backdrop-filter: blur(14px) saturate(175%);
-        -webkit-backdrop-filter: blur(14px) saturate(175%);
-        border: 1.25px solid rgba(15, 23, 42, 0.22);
+        background: var(--lg-glass-inner);
+        backdrop-filter: blur(16px) saturate(170%);
+        -webkit-backdrop-filter: blur(16px) saturate(170%);
+        border: 1.25px solid var(--lg-border-color);
         border-radius: 18px;
         padding: 1.1rem 0.9rem;
         width: 100%;
@@ -31,22 +52,22 @@
         flex-direction: column;
         align-items: center;
         gap: 0.35rem;
-        color: #0c1018;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        color: var(--lg-text-primary);
+        box-shadow: var(--lg-shadow-sm);
         transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .lu-rubric-btn:hover {
-        background: linear-gradient(145deg, rgba(16, 21, 33, 0.92), rgba(10, 14, 22, 0.86));
-        border-color: rgba(255, 255, 255, 0.2);
-        color: #ffffff;
+        background: var(--lg-btn-primary-bg);
+        border-color: var(--lg-border-strong);
+        color: var(--lg-btn-primary-text);
         transform: translateY(-3px);
-        box-shadow: 0 12px 26px rgba(10, 14, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        box-shadow: var(--lg-shadow);
     }
     .lu-rubric-btn:active {
         transform: scale(0.97);
     }
     .lu-rubric-btn:hover .rubric-sub {
-        color: rgba(255, 255, 255, 0.72) !important;
+        color: rgba(255, 255, 255, 0.82) !important;
     }
     #rubricContainer.lu-rubric-show {
         animation: luFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -87,10 +108,10 @@
 
                             <!-- Live Circular Countdown Ring -->
                             {% if time_limit > 0 %}
-                                <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-pill border" id="timerBox" style="border-color: #171717 !important; border-width: 1.5px !important;">
+                                <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-pill border" id="timerBox">
                                     <svg width="26" height="26" viewBox="0 0 36 36" style="transform: rotate(-90deg);">
-                                        <circle cx="18" cy="18" r="14" stroke="#e5e5e5" stroke-width="3.5" fill="none"/>
-                                        <circle id="timerArc" cx="18" cy="18" r="14" stroke="#0a0a0a" stroke-width="3.5" fill="none"
+                                        <circle cx="18" cy="18" r="14" stroke="var(--lg-ring-track)" stroke-width="3.5" fill="none"/>
+                                        <circle id="timerArc" cx="18" cy="18" r="14" stroke="var(--lg-ring-fill)" stroke-width="3.5" fill="none"
                                                 stroke-dasharray="88" stroke-dashoffset="0" stroke-linecap="round"/>
                                     </svg>
                                     <span class="fw-bold font-monospace fs-5 text-dark" id="timerDisplay">{{ time_limit }}s</span>
@@ -140,7 +161,7 @@
 
                     <!-- Expected Answer & Grading Rubric -->
                     <div id="rubricContainer" style="display: none;">
-                        <div class="p-4 rounded-4 bg-light border mb-4" style="border-color: #171717 !important; border-width: 1.5px !important;">
+                        <div class="p-4 rounded-4 bg-light border mb-4">
                             <div class="fw-bold font-display text-dark mb-2 d-flex align-items-center gap-2">
                                 <i class="bi bi-check-circle-fill"></i> Model Answer &amp; Key Points
                             </div>
@@ -231,9 +252,7 @@
                 timerArc.setAttribute('stroke-dashoffset', offset.toFixed(1));
             }
             if (timeLeft <= 10 && timerBox) {
-                timerBox.style.backgroundColor = '#0a0a0a';
-                timerDisplay.classList.remove('text-dark');
-                timerDisplay.classList.add('text-white');
+                timerBox.classList.add('lu-timer-urgent');
                 if (timerArc) timerArc.setAttribute('stroke', '#ffffff');
             }
             if (timeLeft <= 0) {
