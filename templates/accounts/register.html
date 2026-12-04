@@ -1,43 +1,30 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Sign Up | recite ready{% endblock %}
+{% block title %}Sign Up | ReciteReady{% endblock %}
 
 {% block extra_css %}
 <style>
-    .lu-auth-card {
-        background: var(--lg-surface);
-        backdrop-filter: var(--lg-blur);
-        -webkit-backdrop-filter: var(--lg-blur);
-        border-radius: 28px;
-        border: var(--lg-border);
-        box-shadow: var(--lg-shadow);
-        overflow: hidden;
-        position: relative;
-    }
-    .lu-auth-wave-top {
+    .lu-auth-accent {
+        height: 4px;
         width: 100%;
-        height: 112px;
-        display: block;
+        background: linear-gradient(90deg, var(--ui-accent), #818cf8);
     }
-    .lu-auth-wave-fill { fill: rgba(15, 23, 42, 0.34); }
-    .lu-auth-wave-line { stroke: var(--lg-border-strong); }
-    [data-theme="light"] .lu-auth-wave-fill { fill: rgba(20, 30, 48, 0.68); }
     .lu-role-option {
-        border: 1.25px solid var(--lg-border-color);
-        border-radius: 18px;
+        border: 1.5px solid var(--ui-border-strong);
+        border-radius: 12px;
         padding: 1rem;
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-        background: var(--lg-glass-inner);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        box-shadow: var(--lg-shadow-sm);
+        transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+        background-color: var(--ui-surface-subtle);
+    }
+    .lu-role-option:hover {
+        border-color: var(--ui-accent-border);
     }
     .lu-role-option:has(input:checked) {
-        border-color: var(--lg-border-strong);
-        background: var(--lg-glass-fill-hover);
-        box-shadow: var(--lg-shadow);
+        border-color: var(--ui-accent);
+        background-color: var(--ui-accent-soft);
+        box-shadow: 0 0 0 3px var(--ui-focus-ring);
     }
 </style>
 {% endblock %}
@@ -47,19 +34,15 @@
     <div class="row justify-content-center">
         <div class="col-lg-8 col-md-10">
             <div class="lu-auth-card">
-                <!-- Signature Fluid Glass Wave Top -->
-                <svg class="lu-auth-wave-top" viewBox="0 0 720 112" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path class="lu-auth-wave-fill" d="M0 0H620C555 20 535 50 495 62C445 78 395 45 335 56C255 70 215 98 125 98C60 98 30 104 0 108V0Z"/>
-                    <path class="lu-auth-wave-line" d="M640 0C575 26 555 58 515 72C460 90 408 58 348 70C268 85 224 110 128 110C65 110 32 112 0 112" stroke-width="1.5"/>
-                </svg>
+                <div class="lu-auth-accent"></div>
 
-                <div class="px-4 px-md-5 pb-5 pt-2">
+                <div class="p-4 p-md-5">
                     <div class="text-center mb-4">
-                        <div class="mb-2">
-                            <img src="{% static 'img/logo.svg' %}" alt="ReciteReady logo" width="48" height="48" style="border-radius: 14px; filter: drop-shadow(0 8px 18px rgba(8,13,24,0.28));">
+                        <div class="mb-3">
+                            <img src="{% static 'img/logo.svg' %}" alt="ReciteReady logo" width="46" height="46" style="border-radius: 12px;">
                         </div>
-                        <h2 class="fw-bold text-dark mb-1">Join recite ready</h2>
-                        <p class="text-muted small mb-0">Create your account to build decks and practice oral recitations</p>
+                        <h3 class="fw-bold text-dark mb-1">Create your ReciteReady account</h3>
+                        <p class="text-muted small mb-0">Build question decks, run timed oral drills, and track mastery</p>
                     </div>
 
                     <form method="post" enctype="multipart/form-data" novalidate>
@@ -181,7 +164,7 @@
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
                                     {{ form.password }}
-                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword" style="border-radius: 0 16px 16px 0;">
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword" style="border-radius: 0 10px 10px 0;">
                                         <i class="bi bi-eye"></i>
                                     </button>
                                 </div>
@@ -199,7 +182,7 @@
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
                                     {{ form.confirm_password }}
-                                    <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword" style="border-radius: 0 16px 16px 0;">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword" style="border-radius: 0 10px 10px 0;">
                                         <i class="bi bi-eye"></i>
                                     </button>
                                 </div>

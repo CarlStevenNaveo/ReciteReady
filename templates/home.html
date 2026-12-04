@@ -1,128 +1,88 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}recite ready | Practice Randomly, Answer Confidently{% endblock %}
+{% block title %}ReciteReady | Practice Randomly, Answer Confidently{% endblock %}
 
 {% block extra_css %}
 <style>
-    .lu-onboard-card {
-        background: var(--lg-surface);
-        backdrop-filter: var(--lg-blur);
-        -webkit-backdrop-filter: var(--lg-blur);
-        border-radius: 28px;
-        border: var(--lg-border);
-        box-shadow: var(--lg-shadow);
-        position: relative;
-        overflow: hidden;
-    }
-    .lu-wave-corner {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        color: var(--lg-wave-stroke);
-    }
-    .lu-onboard-inner {
-        position: relative;
-        z-index: 1;
-    }
-    .lu-dot-active {
-        width: 24px;
-        height: 6px;
-        border-radius: 99px;
-        background: var(--lg-text-primary);
-        display: inline-block;
-    }
-    .lu-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--lg-border-color);
-        display: inline-block;
+    .lu-hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        background: var(--ui-accent-soft);
+        border: 1px solid var(--ui-accent-border);
+        color: var(--ui-accent-text);
+        font-size: 0.78rem;
+        font-weight: 600;
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="container py-3 py-lg-4">
-    <!-- Hero Showcase: Screen 1 Onboarding Concept + Screen 5/3 Preview -->
+<div class="container py-2 py-lg-3">
+    <!-- Clean SaaS Hero Showcase -->
     <div class="row align-items-stretch gy-4 mb-5">
-        <!-- Left: Screen 1 Editorial Concept Hero -->
+        <!-- Left: Primary Value Proposition -->
         <div class="col-lg-6 d-flex">
-            <div class="lu-onboard-card p-4 p-md-5 w-100 d-flex flex-column justify-content-between">
-                <!-- Organic Wave Lines Inside Card -->
-                <svg class="lu-wave-corner" viewBox="0 0 600 620" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M-20 40C70 110 170 40 240 -20" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
-                    <path d="M410 -15C380 85 480 120 465 205C450 290 560 280 620 230" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.75"/>
-                    <path d="M460 -10C435 75 520 105 510 180C500 255 580 250 625 215" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
-                    <path d="M-20 560C110 510 170 595 275 550C380 505 460 595 620 535" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.65"/>
-                </svg>
-
-                <div class="lu-onboard-inner">
-                    <div class="mb-3">
-                        <img src="{% static 'img/logo.svg' %}" alt="ReciteReady logo" width="48" height="48" style="border-radius: 14px; filter: drop-shadow(0 8px 18px rgba(8,13,24,0.28));">
+            <div class="lu-onboard-card p-4 p-lg-5 w-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <img src="{% static 'img/logo.svg' %}" alt="ReciteReady logo" width="44" height="44" style="border-radius: 11px;">
+                        <span class="lu-hero-eyebrow">
+                            <i class="bi bi-mic-fill"></i> Oral Recitation Platform
+                        </span>
                     </div>
-                    <h1 class="display-5 fw-bold text-dark mb-2" style="line-height: 1.12;">
-                        recite ready
+                    <h1 class="display-5 fw-bold text-dark mb-3" style="line-height: 1.15;">
+                        Practice randomly,<br>answer confidently.
                     </h1>
-                    <p class="fs-5 text-secondary mb-4" style="max-width: 420px;">
-                        Practice randomly, answer confidently. Turn study notes into timed oral recitation drills.
+                    <p class="fs-6 text-secondary mb-4" style="max-width: 460px; line-height: 1.65;">
+                        Turn study notes into randomized, timed oral recitation drills. Speak aloud with live transcription, grade yourself against model answers, and eliminate weak areas before defense day.
                     </p>
 
-                    <!-- Editorial Monochrome Illustration (Student on stacked books with laptop & mic) -->
-                    <div class="text-center my-4">
-                        <svg class="img-fluid lu-float-svg" width="260" height="190" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Student preparing for oral recitation">
-                            <!-- Soft grayscale botanical leaves behind books -->
-                            <path d="M72 172C52 150 48 122 65 102C78 122 86 148 82 172H72Z" fill="#d4d4d4"/>
-                            <path d="M52 172C36 158 32 138 44 124C56 138 62 156 60 172H52Z" fill="#e5e5e5"/>
-                            <!-- Stacked Books -->
-                            <rect x="78" y="160" width="124" height="16" rx="4" fill="#0a0a0a"/>
-                            <rect x="86" y="164" width="84" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.4"/>
-                            <rect x="92" y="143" width="114" height="15" rx="4" fill="#262626"/>
-                            <rect x="100" y="147" width="76" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.5"/>
-                            <rect x="84" y="126" width="110" height="15" rx="4" fill="#0a0a0a"/>
+                    <!-- Clean Editorial Illustration -->
+                    <div class="text-center my-4 py-2 rounded-3" style="background: var(--ui-surface-subtle); border: 1px solid var(--ui-border);">
+                        <svg class="img-fluid lu-float-svg" width="240" height="170" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Student preparing for oral recitation">
+                            <path d="M72 172C52 150 48 122 65 102C78 122 86 148 82 172H72Z" fill="#cbd5e1"/>
+                            <path d="M52 172C36 158 32 138 44 124C56 138 62 156 60 172H52Z" fill="#e2e8f0"/>
+                            <rect x="78" y="160" width="124" height="16" rx="4" fill="#1e293b"/>
+                            <rect x="86" y="164" width="84" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.45"/>
+                            <rect x="92" y="143" width="114" height="15" rx="4" fill="#4f46e5"/>
+                            <rect x="100" y="147" width="76" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.55"/>
+                            <rect x="84" y="126" width="110" height="15" rx="4" fill="#0f172a"/>
                             <rect x="92" y="130" width="66" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.45"/>
-                            <!-- Seated Student Silhouette -->
-                            <circle cx="136" cy="54" r="13" fill="#0a0a0a"/>
-                            <!-- Flowing Hair -->
-                            <path d="M124 52C116 62 114 82 122 96C128 84 132 70 130 58Z" fill="#171717"/>
-                            <!-- Torso -->
-                            <path d="M126 70C126 67 146 67 148 72L154 106H122L126 70Z" fill="#171717"/>
-                            <!-- Legs on books -->
-                            <path d="M124 106H168C174 106 177 110 177 115V126H164V116H124V106Z" fill="#0a0a0a"/>
-                            <path d="M164 116L179 144L170 148L154 120L164 116Z" fill="#171717"/>
-                            <!-- Arm holding laptop -->
-                            <path d="M144 78L168 96L164 102L139 85L144 78Z" fill="#262626"/>
-                            <!-- Laptop -->
-                            <path d="M162 102H196L203 74H170L162 102Z" fill="#0a0a0a"/>
+                            <circle cx="136" cy="54" r="13" fill="#0f172a"/>
+                            <path d="M124 52C116 62 114 82 122 96C128 84 132 70 130 58Z" fill="#1e293b"/>
+                            <path d="M126 70C126 67 146 67 148 72L154 106H122L126 70Z" fill="#1e293b"/>
+                            <path d="M124 106H168C174 106 177 110 177 115V126H164V116H124V106Z" fill="#0f172a"/>
+                            <path d="M164 116L179 144L170 148L154 120L164 116Z" fill="#1e293b"/>
+                            <path d="M144 78L168 96L164 102L139 85L144 78Z" fill="#334155"/>
+                            <path d="M162 102H196L203 74H170L162 102Z" fill="#0f172a"/>
                             <path d="M167 99H193L198 78H173L167 99Z" fill="#ffffff"/>
-                            <rect x="155" y="102" width="44" height="4" rx="2" fill="#0a0a0a"/>
-                            <!-- Soundwave / Oral Recitation Prompt Bubbles -->
-                            <rect x="198" y="34" width="52" height="26" rx="8" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.8"/>
-                            <rect x="210" y="44" width="3" height="8" rx="1.5" fill="#0a0a0a"/>
-                            <rect x="217" y="40" width="3" height="16" rx="1.5" fill="#0a0a0a"/>
-                            <rect x="224" y="43" width="3" height="10" rx="1.5" fill="#0a0a0a"/>
-                            <rect x="231" y="41" width="3" height="14" rx="1.5" fill="#0a0a0a"/>
-                            <rect x="238" y="45" width="3" height="6" rx="1.5" fill="#0a0a0a"/>
-                            <!-- Ground Line -->
-                            <line x1="36" y1="178" x2="244" y2="178" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+                            <rect x="155" y="102" width="44" height="4" rx="2" fill="#0f172a"/>
+                            <rect x="198" y="34" width="52" height="26" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                            <rect x="210" y="44" width="3" height="8" rx="1.5" fill="#4f46e5"/>
+                            <rect x="217" y="40" width="3" height="16" rx="1.5" fill="#4f46e5"/>
+                            <rect x="224" y="43" width="3" height="10" rx="1.5" fill="#4f46e5"/>
+                            <rect x="231" y="41" width="3" height="14" rx="1.5" fill="#4f46e5"/>
+                            <rect x="238" y="45" width="3" height="6" rx="1.5" fill="#4f46e5"/>
+                            <line x1="36" y1="178" x2="244" y2="178" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                     </div>
                 </div>
 
-                <!-- Bottom Row: Indicator Dots + Primary CTA Buttons -->
-                <div class="lu-onboard-inner d-flex flex-wrap align-items-center justify-content-between gap-3 pt-4 mt-2 border-top">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="lu-dot-active"></span>
-                        <span class="lu-dot"></span>
-                        <span class="lu-dot"></span>
+                <!-- Bottom Row: Primary CTA Buttons -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-4 mt-2 border-top">
+                    <div class="small text-muted">
+                        <i class="bi bi-check-circle-fill text-success me-1"></i> Built for Students &amp; Instructors
                     </div>
                     <div class="lu-action-group">
                         <a href="{% url 'login' %}" class="lu-btn-outline text-decoration-none px-4">
                             Log In
                         </a>
                         <a href="{% url 'register' %}" class="lu-btn-black lu-btn-chevron text-decoration-none px-4">
-                            <span>Sign Up</span>
+                            <span>Get Started</span>
                             <i class="bi bi-chevron-right"></i>
                         </a>
                     </div>

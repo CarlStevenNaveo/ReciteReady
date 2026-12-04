@@ -5,69 +5,59 @@
 {% block extra_css %}
 <style>
     .recording-pulse {
-        animation: pulse-ink 1.4s infinite;
+        animation: pulse-accent 1.4s infinite;
     }
-    @keyframes pulse-ink {
-        0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
-        70% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
-    }
-    [data-theme="light"] .recording-pulse {
-        animation: pulse-ink-light 1.4s infinite;
-    }
-    @keyframes pulse-ink-light {
-        0% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.45); }
-        70% { box-shadow: 0 0 0 12px rgba(15, 23, 42, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0); }
+    @keyframes pulse-accent {
+        0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+        70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
     }
     .question-prompt {
-        font-family: 'Jost', sans-serif;
-        font-size: clamp(1.18rem, 3.8vw, 1.55rem);
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: clamp(1.18rem, 3.2vw, 1.5rem);
         font-weight: 700;
-        line-height: 1.4;
-        color: var(--lg-text-primary);
+        line-height: 1.45;
+        color: var(--ui-text-primary);
     }
     #timerBox {
-        border: 1.5px solid var(--lg-border-strong) !important;
-        background: var(--lg-glass-inner);
-        transition: all 0.25s ease;
+        border: 1.5px solid var(--ui-border-strong) !important;
+        background-color: var(--ui-surface-subtle);
+        border-radius: 10px !important;
+        transition: all 0.2s ease;
     }
     #timerBox.lu-timer-urgent {
-        background: var(--lg-btn-primary-bg);
-        border-color: rgba(255, 255, 255, 0.9) !important;
-        box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+        background-color: #dc2626;
+        border-color: #dc2626 !important;
     }
     #timerBox.lu-timer-urgent #timerDisplay {
-        color: var(--lg-btn-primary-text) !important;
+        color: #ffffff !important;
     }
     .lu-rubric-btn {
-        background: var(--lg-glass-inner);
-        backdrop-filter: blur(16px) saturate(170%);
-        -webkit-backdrop-filter: blur(16px) saturate(170%);
-        border: 1.25px solid var(--lg-border-color);
-        border-radius: 18px;
+        background-color: var(--ui-surface);
+        border: 1.5px solid var(--ui-border-strong);
+        border-radius: 12px;
         padding: 1.1rem 0.9rem;
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 0.35rem;
-        color: var(--lg-text-primary);
-        box-shadow: var(--lg-shadow-sm);
-        transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        color: var(--ui-text-primary);
+        box-shadow: var(--ui-shadow-sm);
+        transition: all 0.16s ease;
     }
     .lu-rubric-btn:hover {
-        background: var(--lg-btn-primary-bg);
-        border-color: var(--lg-border-strong);
-        color: var(--lg-btn-primary-text);
-        transform: translateY(-3px);
-        box-shadow: var(--lg-shadow);
+        background-color: var(--ui-accent);
+        border-color: var(--ui-accent);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px var(--ui-focus-ring);
     }
     .lu-rubric-btn:active {
-        transform: scale(0.97);
+        transform: scale(0.98);
     }
     .lu-rubric-btn:hover .rubric-sub {
-        color: rgba(255, 255, 255, 0.82) !important;
+        color: rgba(255, 255, 255, 0.85) !important;
     }
     #rubricContainer.lu-rubric-show {
         animation: luFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
