@@ -14,8 +14,8 @@
                     </div>
                     <h2 class="fw-bold text-white mb-0">Recitation Decks</h2>
                 </div>
-                <div class="d-flex gap-2">
-                    <a href="{% url 'deck_join' %}" class="btn btn-sm px-3 py-2 text-white fw-semibold" style="border: 1.25px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.12); backdrop-filter: blur(12px); border-radius: 999px; font-family: 'Jost', sans-serif;">
+                <div class="lu-action-group">
+                    <a href="{% url 'deck_join' %}" class="lu-btn-glass-header btn-sm text-decoration-none px-3 py-2">
                         <i class="bi bi-qr-code me-1"></i> Join Code
                     </a>
                     <a href="{% url 'deck_create' %}" class="lu-btn-white btn-sm text-decoration-none px-3 py-2">
@@ -53,7 +53,7 @@
                 </div>
 
                 {% if my_decks %}
-                    <div class="row g-3">
+                    <div class="row g-4">
                         {% for deck in my_decks %}
                             <div class="col-md-6 col-lg-4">
                                 <div class="lu-ink-card p-3 p-md-4 h-100 d-flex flex-column">
@@ -121,7 +121,7 @@
                 </div>
 
                 {% if public_decks %}
-                    <div class="d-flex flex-column gap-2">
+                    <div class="d-flex flex-column gap-3">
                         {% for deck in public_decks %}
                             <div class="lu-list-row flex-wrap">
                                 <div class="d-flex align-items-center gap-3">

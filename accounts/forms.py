@@ -28,7 +28,18 @@ def validate_profile_photo_file(photo):
     return photo
 
 
+PUBLIC_ROLE_CHOICES = [
+    ('STUDENT', 'Student'),
+    ('INSTRUCTOR', 'Instructor'),
+]
+
+
 class UserRegistrationForm(forms.ModelForm):
+    role = forms.ChoiceField(
+        choices=PUBLIC_ROLE_CHOICES,
+        initial='STUDENT',
+        widget=forms.Select(attrs={'class': 'form-select'}),
+    )
     password = forms.CharField(
         label="Password",
         widget=forms.PasswordInput(attrs={
@@ -103,6 +114,12 @@ class UserRegistrationForm(forms.ModelForm):
         if User.objects.filter(email__iexact=email).exists():
             raise ValidationError("An account with this email address already exists.")
         return email
+
+    def clean_role(self):
+        role = self.cleaned_data.get('role', 'STUDENT')
+        if role not in {'STUDENT', 'INSTRUCTOR'}:
+            raise ValidationError("Invalid role selected.")
+        return role
 
     def clean_contact_number(self):
         return validate_contact_number_value(self.cleaned_data.get('contact_number', ''))

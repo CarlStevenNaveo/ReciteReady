@@ -5,12 +5,12 @@
 {% block content %}
 <div class="container py-3">
     <!-- Top Back & Owner Controls -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
         <a href="{% url 'deck_list' %}" class="lu-btn-outline btn-sm text-decoration-none px-3">
             <i class="bi bi-arrow-left me-1"></i> Back to Question Bank
         </a>
 
-        <div class="d-flex gap-2">
+        <div class="lu-action-group">
             {% if is_owner %}
                 <a href="{% url 'deck_edit' deck.id %}" class="lu-btn-outline btn-sm text-decoration-none px-3">
                     <i class="bi bi-pencil me-1"></i> Edit Deck
@@ -71,8 +71,8 @@
                     </div>
                 </div>
 
-                <!-- Screen 4 Full-Width Black Chevron CTA -->
-                <div class="d-flex flex-wrap gap-2">
+                <!-- Screen 4 Full-Width Chevron CTA -->
+                <div class="lu-action-group">
                     <a href="{% url 'practice_setup' deck.id %}" class="lu-btn-black lu-btn-chevron btn-lg flex-grow-1 text-decoration-none px-4 py-3 {% if deck.question_count == 0 %}disabled{% endif %}">
                         <span>Start practicing today</span>
                         <i class="bi bi-chevron-right"></i>

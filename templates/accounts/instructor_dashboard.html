@@ -23,11 +23,11 @@
                         </h2>
                     </div>
                 </div>
-                <div class="d-flex gap-2">
+                <div class="lu-action-group">
                     <a href="{% url 'deck_create' %}" class="lu-btn-white text-decoration-none btn-sm px-3 py-2">
                         <i class="bi bi-plus-lg me-1"></i> Create Deck
                     </a>
-                    <a href="{% url 'deck_list' %}" class="btn btn-sm px-3 py-2 text-white fw-semibold" style="border: 1.25px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.12); backdrop-filter: blur(12px); border-radius: 999px; font-family: 'Jost', sans-serif;">
+                    <a href="{% url 'deck_list' %}" class="lu-btn-glass-header btn-sm text-decoration-none px-3 py-2">
                         <i class="bi bi-stack me-1"></i> Question Bank
                     </a>
                 </div>
@@ -93,7 +93,7 @@
                 </div>
 
                 {% if instructor_decks %}
-                    <div class="d-flex flex-column gap-2">
+                    <div class="d-flex flex-column gap-3">
                         {% for deck in instructor_decks %}
                             <a href="{% url 'deck_detail' deck.id %}" class="lu-list-row flex-wrap">
                                 <div class="d-flex align-items-center gap-3">
@@ -136,7 +136,7 @@
                 </div>
 
                 {% if recent_recitations %}
-                    <div class="d-flex flex-column gap-2">
+                    <div class="d-flex flex-column gap-3">
                         {% for session in recent_recitations %}
                             <a href="{% url 'practice_results' session.id %}" class="lu-ink-card p-3 text-decoration-none text-dark d-block">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
