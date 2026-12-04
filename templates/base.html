@@ -58,7 +58,12 @@
         :root,
         [data-theme="light"] {
             color-scheme: light;
-            --ui-bg: #f8fafc;
+            --ui-bg: #f6f8fc;
+            --ui-bg-mesh: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(79, 70, 229, 0.11) 0%, rgba(79, 70, 229, 0.03) 45%, transparent 72%),
+                          radial-gradient(ellipse 52% 45% at 96% 12%, rgba(14, 165, 233, 0.09) 0%, transparent 65%),
+                          radial-gradient(ellipse 48% 45% at 4% 88%, rgba(99, 102, 241, 0.07) 0%, transparent 65%);
+            --ui-grid-line: rgba(15, 23, 42, 0.045);
+            --ui-grid-dot: rgba(79, 70, 229, 0.14);
             --ui-surface: #ffffff;
             --ui-surface-subtle: #f1f5f9;
             --ui-header-band: #f8fafc;
@@ -120,7 +125,12 @@
 
         [data-theme="dark"] {
             color-scheme: dark;
-            --ui-bg: #0b1120;
+            --ui-bg: #090e1a;
+            --ui-bg-mesh: radial-gradient(ellipse 80% 55% at 50% -12%, rgba(99, 102, 241, 0.22) 0%, rgba(79, 70, 229, 0.07) 44%, transparent 72%),
+                          radial-gradient(ellipse 52% 44% at 95% 14%, rgba(56, 189, 248, 0.11) 0%, transparent 65%),
+                          radial-gradient(ellipse 50% 45% at 5% 90%, rgba(99, 102, 241, 0.10) 0%, transparent 65%);
+            --ui-grid-line: rgba(148, 163, 184, 0.065);
+            --ui-grid-dot: rgba(129, 140, 248, 0.22);
             --ui-surface: #111827;
             --ui-surface-subtle: #162033;
             --ui-header-band: #141e30;
@@ -195,11 +205,54 @@
             min-height: 100dvh;
             display: flex;
             flex-direction: column;
+            position: relative;
             overflow-x: clip;
             max-width: 100%;
             -webkit-font-smoothing: antialiased;
             line-height: 1.55;
             transition: background-color 0.22s ease, color 0.22s ease;
+        }
+
+        /* ==========================================
+           PROFESSIONAL ARCHITECTURAL SAAS BACKDROP
+           (Executive Ambient Spotlight + Precision Grid)
+        ========================================== */
+        .ui-pro-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-color: var(--ui-bg);
+            background-image: var(--ui-bg-mesh);
+            overflow: hidden;
+        }
+
+        .ui-pro-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, var(--ui-grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--ui-grid-line) 1px, transparent 1px);
+            background-size: 36px 36px;
+            -webkit-mask-image: radial-gradient(ellipse 92% 76% at 50% 18%, #000 32%, transparent 94%);
+            mask-image: radial-gradient(ellipse 92% 76% at 50% 18%, #000 32%, transparent 94%);
+        }
+
+        .ui-pro-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, var(--ui-grid-dot) 1px, transparent 1px);
+            background-size: 72px 72px;
+            background-position: -0.5px -0.5px;
+            -webkit-mask-image: radial-gradient(ellipse 75% 58% at 50% 12%, #000 18%, transparent 82%);
+            mask-image: radial-gradient(ellipse 75% 58% at 50% 12%, #000 18%, transparent 82%);
+        }
+
+        main, footer {
+            position: relative;
+            z-index: 1;
         }
 
         h1, h2, h3, h4, h5, h6, .font-display {
@@ -1285,6 +1338,9 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body class="{% if user.is_authenticated %}lu-has-dock{% endif %}">
+    <!-- Professional Architectural SaaS Background -->
+    <div class="ui-pro-bg" aria-hidden="true"></div>
+
     <!-- Subtle Top Route Switch Progress Bar -->
     <div id="luRouteProgress" aria-hidden="true"></div>
 
