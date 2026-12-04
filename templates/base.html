@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
@@ -7,6 +7,27 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>{% block title %}ReciteReady | Practice Randomly, Answer Confidently{% endblock %}</title>
+    <meta name="description" content="Practice randomly, answer confidently. Turn study notes into randomized timed oral recitation drills with live voice transcription and readiness analytics.">
+
+    <!-- Brand Logo Favicons & PWA App Icons -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/logo.svg' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
+    <link rel="manifest" href="{% static 'site.webmanifest' %}">
+
+    <!-- Open Graph & Social Share Link Preview Logo -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ReciteReady">
+    <meta property="og:title" content="ReciteReady | Practice Randomly, Answer Confidently">
+    <meta property="og:description" content="Turn study notes into randomized timed oral recitation drills with live speech transcription, shareable question banks, and readiness analytics.">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-preview.png' %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ReciteReady | Practice Randomly, Answer Confidently">
+    <meta name="twitter:description" content="Randomized timed oral recitation drills with live speech transcription and readiness analytics.">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-preview.png' %}">
     <!-- Prevent theme flash before first paint -->
     <script>
         (function () {
@@ -303,15 +324,25 @@
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.65rem;
+            white-space: nowrap;
+        }
+
+        .lu-brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: block;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 10px rgba(8, 13, 24, 0.24));
         }
 
         .lu-brand-mark {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 11px;
             background: var(--lg-tile-bg);
             border: 1px solid var(--lg-border-strong);
@@ -321,6 +352,61 @@
             font-size: 0.95rem;
             letter-spacing: -1px;
             box-shadow: var(--lg-shadow-sm);
+            overflow: hidden;
+        }
+
+        .lu-brand-mark img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Maximized Clean Layout Container & Section Spacing */
+        .container {
+            padding-left: clamp(1rem, 2.5vw, 2rem);
+            padding-right: clamp(1rem, 2.5vw, 2rem);
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1340px;
+            }
+        }
+
+        .lu-section-anchor {
+            scroll-margin-top: 96px;
+        }
+
+        .lu-action-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .lu-btn-glass-header {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            border: 1.25px solid rgba(255, 255, 255, 0.52);
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 999px;
+            color: #ffffff !important;
+            font-family: 'Jost', sans-serif;
+            font-weight: 600;
+            padding: 0.55rem 1.15rem;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+        }
+
+        .lu-btn-glass-header:hover {
+            background: rgba(255, 255, 255, 0.26);
+            border-color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-1px);
+            color: #ffffff !important;
         }
 
         .lu-navbar .nav-link {
@@ -331,6 +417,7 @@
             padding: 0.48rem 0.95rem !important;
             border-radius: 999px;
             border: 1px solid transparent;
+            white-space: nowrap;
             transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -601,15 +688,16 @@
             border: 1px solid var(--lg-border-strong);
             border-radius: 999px;
             box-shadow: var(--lg-shadow);
-            padding: 0.7rem 1.65rem;
+            padding: 0.72rem 1.75rem;
             font-family: 'Jost', sans-serif;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.7rem;
             position: relative;
             z-index: 3;
-            margin-top: -1.6rem;
+            margin-top: -1.75rem;
+            margin-bottom: 0.5rem;
         }
 
         /* Clear Refractive Glass Quick-Action Square Tiles (Matches Reference Image Squares!) */
@@ -812,6 +900,7 @@
         /* ==========================================
            CRYSTAL PILLS & BADGES
         ========================================== */
+        .badge-role-admin,
         .badge-role-instructor,
         .badge-role-student,
         .lu-pill-dark,
@@ -826,7 +915,15 @@
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
+            white-space: nowrap;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .badge-role-admin {
+            background: var(--lg-btn-primary-bg);
+            color: var(--lg-btn-primary-text);
+            border: 1.25px solid var(--lg-border-strong);
+            padding: 0.32em 0.9em;
         }
 
         .badge-role-instructor,
@@ -894,6 +991,10 @@
         .form-select option {
             background-color: var(--lg-select-opt-bg);
             color: var(--lg-text-primary);
+        }
+
+        [data-theme="dark"] .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f8fafc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
         }
 
         .input-group-text {
@@ -1045,6 +1146,94 @@
             border-color: var(--lg-hairline);
         }
 
+        /* Floating Auto-Dismiss Pop-Up Toast Stack */
+        .lu-toast-stack {
+            position: fixed;
+            top: calc(78px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(92vw, 480px);
+            z-index: 2150;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            pointer-events: none;
+        }
+
+        .lu-toast-pop {
+            pointer-events: auto;
+            position: relative;
+            overflow: hidden;
+            margin: 0 !important;
+            padding: 0.85rem 1.1rem;
+            border-radius: 20px;
+            background: var(--lg-glass-strong);
+            backdrop-filter: var(--lg-blur-heavy);
+            -webkit-backdrop-filter: var(--lg-blur-heavy);
+            border: 1.25px solid var(--lg-border-strong);
+            color: var(--lg-text-primary);
+            box-shadow: 0 20px 46px rgba(8, 13, 24, 0.34), inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.62);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: luToastPopIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .lu-toast-pop.lu-toast-error {
+            border-left: 4px solid #f43f5e;
+        }
+
+        .lu-toast-pop.lu-toast-success {
+            border-left: 4px solid #22c55e;
+        }
+
+        .lu-toast-pop.lu-toast-warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .lu-toast-pop.lu-toast-info {
+            border-left: 4px solid #60a5fa;
+        }
+
+        .lu-toast-pop.lu-toast-leaving {
+            animation: luToastPopOut 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+            pointer-events: none;
+        }
+
+        .lu-toast-bar {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(191, 219, 254, 0.65));
+            transform-origin: left center;
+            animation: luToastDrain var(--toast-ms, 1600ms) linear forwards;
+        }
+
+        [data-theme="light"] .lu-toast-bar {
+            background: linear-gradient(90deg, #0f172a, #475569);
+        }
+
+        .lu-toast-pop:hover .lu-toast-bar {
+            animation-play-state: paused;
+        }
+
+        @keyframes luToastPopIn {
+            from { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.92); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes luToastPopOut {
+            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            to { opacity: 0; transform: translate3d(0, -16px, 0) scale(0.93); }
+        }
+
+        @keyframes luToastDrain {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
+        }
+
         .lu-alert {
             background: var(--lg-glass-fill);
             backdrop-filter: var(--lg-blur);
@@ -1100,7 +1289,7 @@
 
         @media (max-width: 767.98px) {
             body.lu-has-dock {
-                padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+                padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
             }
 
             .lu-mobile-dock {
@@ -1497,7 +1686,7 @@
     <nav class="navbar navbar-expand-lg lu-navbar sticky-top">
         <div class="container">
             <a class="lu-brand" href="{% if user.is_authenticated %}{% url 'role_dashboard' %}{% else %}{% url 'home' %}{% endif %}">
-                <span class="lu-brand-mark">[ ]</span>
+                <img src="{% static 'img/logo.svg' %}" alt="ReciteReady logo" class="lu-brand-logo" width="36" height="36">
                 <span>recite ready</span>
             </a>
 
@@ -1522,12 +1711,16 @@
             </div>
 
             <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-1">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-1 gap-xl-2">
                     {% if user.is_authenticated %}
                         {% with current_url=request.resolver_match.url_name|default:'' %}
                         <li class="nav-item">
-                            <a class="nav-link {% if current_url == 'role_dashboard' or current_url == 'instructor_dashboard' or current_url == 'student_dashboard' %}active{% endif %}" href="{% url 'role_dashboard' %}">
-                                <i class="bi bi-grid-fill me-1"></i> Dashboard
+                            <a class="nav-link {% if current_url == 'role_dashboard' or current_url == 'admin_portal' or current_url == 'instructor_dashboard' or current_url == 'student_dashboard' %}active{% endif %}" href="{% url 'role_dashboard' %}">
+                                {% if user.is_admin_portal_user %}
+                                    <i class="bi bi-shield-lock-fill me-1"></i> Admin Portal
+                                {% else %}
+                                    <i class="bi bi-grid-fill me-1"></i> Dashboard
+                                {% endif %}
                             </a>
                         </li>
                         <li class="nav-item">
@@ -1556,7 +1749,7 @@
                     {% endif %}
                 </ul>
 
-                <div class="lu-nav-user d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 gap-lg-2">
+                <div class="lu-nav-user d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 gap-xl-3">
                     <!-- Desktop Light/Dark Mode Glass Pill Switch -->
                     <button type="button" class="lu-theme-toggle d-none d-lg-inline-flex" data-theme-toggle aria-label="Toggle Light or Dark Mode" title="Switch Light / Dark Mode">
                         <i class="bi bi-sun-fill" data-theme-icon></i>
@@ -1575,13 +1768,17 @@
                         </a>
 
                         <!-- Desktop Role Badge -->
-                        {% if user.role == 'INSTRUCTOR' %}
-                            <span class="badge-role-instructor d-none d-lg-inline-block">
-                                <i class="bi bi-award me-1"></i> Instructor
+                        {% if user.is_admin_portal_user %}
+                            <span class="badge-role-admin d-none d-xl-inline-flex">
+                                <i class="bi bi-shield-lock-fill"></i> Admin
+                            </span>
+                        {% elif user.role == 'INSTRUCTOR' %}
+                            <span class="badge-role-instructor d-none d-xl-inline-flex">
+                                <i class="bi bi-award"></i> Instructor
                             </span>
                         {% else %}
-                            <span class="badge-role-student d-none d-lg-inline-block">
-                                <i class="bi bi-mortarboard me-1"></i> Student
+                            <span class="badge-role-student d-none d-xl-inline-flex">
+                                <i class="bi bi-mortarboard"></i> Student
                             </span>
                         {% endif %}
 
@@ -1596,8 +1793,8 @@
                                             {{ user.first_name|default:user.username|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
                                         </div>
                                     {% endif %}
-                                    <span class="fw-medium small text-truncate">{{ user.get_full_name|default:user.username }}</span>
-                                    <span class="d-inline-flex d-lg-none lu-pill-soft ms-1" style="font-size: 0.68rem;">{{ user.get_role_display }}</span>
+                                    <span class="fw-medium small text-truncate" style="max-width: 140px;">{{ user.get_full_name|default:user.username }}</span>
+                                    <span class="d-inline-flex d-lg-none lu-pill-soft ms-1" style="font-size: 0.68rem;">{{ user.portal_role_label }}</span>
                                 </span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-lg-end lu-profile-menu mt-2">
@@ -1605,9 +1802,16 @@
                                     <div class="fw-bold text-dark font-display text-truncate">{{ user.get_full_name|default:user.username }}</div>
                                     <div class="small text-muted text-break">{{ user.email }}</div>
                                     <div class="mt-1">
-                                        <span class="lu-pill-soft" style="font-size: 0.7rem;">{{ user.get_role_display }}</span>
+                                        <span class="lu-pill-soft" style="font-size: 0.7rem;">{{ user.portal_role_label }}</span>
                                     </div>
                                 </li>
+                                {% if user.is_admin_portal_user %}
+                                    <li class="mt-1">
+                                        <a class="dropdown-item py-2 fw-semibold" href="{% url 'admin_portal' %}">
+                                            <i class="bi bi-shield-lock-fill me-2"></i> Admin Portal
+                                        </a>
+                                    </li>
+                                {% endif %}
                                 <li class="mt-1">
                                     <a class="dropdown-item py-2" href="{% url 'profile' %}">
                                         <i class="bi bi-person me-2"></i> My Profile
@@ -1649,29 +1853,33 @@
         </div>
     </nav>
 
-    <!-- Global Messages / Alerts -->
-    <div class="container mt-3 lu-alerts-wrap">
-        {% if messages %}
+    <!-- Floating Pop-Up Auto-Dismiss Messages / Toasts -->
+    {% if messages %}
+        <div class="lu-toast-stack" id="luToastStack" role="status" aria-live="polite">
             {% for message in messages %}
-                <div class="alert lu-alert alert-dismissible fade show shadow-sm d-flex align-items-center gap-2 py-2 px-3" role="alert">
-                    {% if message.tags == 'error' %}
-                        <i class="bi bi-exclamation-octagon-fill fs-5"></i>
-                    {% elif message.tags == 'warning' %}
-                        <i class="bi bi-exclamation-circle-fill fs-5"></i>
-                    {% elif message.tags == 'info' %}
-                        <i class="bi bi-info-circle-fill fs-5"></i>
+                <div class="lu-toast-pop {% if 'error' in message.tags %}lu-toast-error{% elif 'warning' in message.tags %}lu-toast-warning{% elif 'info' in message.tags %}lu-toast-info{% else %}lu-toast-success{% endif %}"
+                     role="alert"
+                     data-toast-ms="{% if 'error' in message.tags or 'warning' in message.tags %}2200{% else %}1600{% endif %}"
+                     style="--toast-ms: {% if 'error' in message.tags or 'warning' in message.tags %}2200ms{% else %}1600ms{% endif %};">
+                    {% if 'error' in message.tags %}
+                        <i class="bi bi-exclamation-octagon-fill fs-5 text-danger flex-shrink-0"></i>
+                    {% elif 'warning' in message.tags %}
+                        <i class="bi bi-exclamation-circle-fill fs-5 text-warning flex-shrink-0"></i>
+                    {% elif 'info' in message.tags %}
+                        <i class="bi bi-info-circle-fill fs-5 flex-shrink-0"></i>
                     {% else %}
-                        <i class="bi bi-check-circle-fill fs-5"></i>
+                        <i class="bi bi-check-circle-fill fs-5 text-success flex-shrink-0"></i>
                     {% endif %}
-                    <div class="small fw-medium">{{ message }}</div>
-                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <div class="small fw-semibold flex-grow-1">{{ message }}</div>
+                    <button type="button" class="btn-close btn-close-sm ms-1 flex-shrink-0" data-toast-close aria-label="Close"></button>
+                    <div class="lu-toast-bar" aria-hidden="true"></div>
                 </div>
             {% endfor %}
-        {% endif %}
-    </div>
+        </div>
+    {% endif %}
 
     <!-- Main Body Content -->
-    <main class="py-4 flex-grow-1">
+    <main class="py-4 py-lg-5 flex-grow-1">
         {% block content %}{% endblock %}
     </main>
 
@@ -1681,15 +1889,26 @@
             <div class="row align-items-center justify-content-between gy-3">
                 <div class="col-md-6 text-center text-md-start">
                     <div class="d-inline-flex align-items-center gap-2 mb-1">
-                        <span class="lu-brand-mark" style="width: 24px; height: 24px; font-size: 0.7rem; border-radius: 7px;">[ ]</span>
+                        <img src="{% static 'img/logo.svg' %}" alt="ReciteReady logo" width="26" height="26" style="border-radius: 7px;">
                         <span class="fw-bold text-dark fs-5 font-display">recite ready</span>
                     </div>
                     <div class="small text-muted">Practice Randomly, Answer Confidently &bull; Oral Recitation Platform</div>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
-                    <span class="lu-pill-soft me-1">Django 6.1</span>
-                    <span class="lu-pill-soft">PostgreSQL</span>
-                    <div class="small text-muted mt-1">&copy; 2026 ReciteReady. All rights reserved.</div>
+                    <div class="d-inline-flex flex-wrap justify-content-center justify-content-md-end gap-2">
+                        {% if not user.is_authenticated %}
+                            <a href="{% url 'login' %}?next={% url 'admin_portal' %}" class="lu-pill-outline text-decoration-none">
+                                <i class="bi bi-shield-lock"></i> Admin Portal Login
+                            </a>
+                        {% elif user.is_admin_portal_user %}
+                            <a href="{% url 'admin_portal' %}" class="lu-pill-outline text-decoration-none">
+                                <i class="bi bi-shield-lock-fill"></i> Admin Portal
+                            </a>
+                        {% endif %}
+                        <span class="lu-pill-soft">Django 6.1</span>
+                        <span class="lu-pill-soft">PostgreSQL</span>
+                    </div>
+                    <div class="small text-muted mt-2">&copy; 2026 ReciteReady. All rights reserved.</div>
                 </div>
             </div>
         </div>
@@ -1699,9 +1918,14 @@
     {% if user.is_authenticated %}
         {% with current_url=request.resolver_match.url_name|default:'' %}
         <nav class="lu-mobile-dock" aria-label="Mobile Quick Navigation">
-            <a href="{% url 'role_dashboard' %}" class="lu-dock-item {% if current_url == 'role_dashboard' or current_url == 'instructor_dashboard' or current_url == 'student_dashboard' %}active{% endif %}">
-                <i class="bi bi-grid-fill"></i>
-                <span>Home</span>
+            <a href="{% url 'role_dashboard' %}" class="lu-dock-item {% if current_url == 'role_dashboard' or current_url == 'admin_portal' or current_url == 'instructor_dashboard' or current_url == 'student_dashboard' %}active{% endif %}">
+                {% if user.is_admin_portal_user %}
+                    <i class="bi bi-shield-lock-fill"></i>
+                    <span>Admin</span>
+                {% else %}
+                    <i class="bi bi-grid-fill"></i>
+                    <span>Home</span>
+                {% endif %}
             </a>
             <a href="{% url 'deck_list' %}" class="lu-dock-item {% if 'deck' in current_url or 'question' in current_url or 'practice' in current_url %}active{% endif %}">
                 <i class="bi bi-stack"></i>
@@ -1817,17 +2041,84 @@
                 }
             }
 
-            // Auto-collapse mobile navbar when tapping anchor links
-            const navCollapse = document.getElementById('navbarContent');
-            if (navCollapse) {
-                navCollapse.querySelectorAll('a.nav-link[href*="#"]').forEach((link) => {
-                    link.addEventListener('click', () => {
-                        if (navCollapse.classList.contains('show') && window.bootstrap) {
-                            bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
-                        }
-                    });
-                });
+            // ==========================================================
+            // FLOATING POP-UP AUTO-DISMISS TOASTS (LOGIN / LOGOUT / ERRORS)
+            // ==========================================================
+            function dismissToast(toast) {
+                if (!toast || toast.dataset.dismissed === '1') return;
+                toast.dataset.dismissed = '1';
+                toast.classList.add('lu-toast-leaving');
+                setTimeout(() => { toast.remove(); }, 250);
             }
+
+            document.querySelectorAll('.lu-toast-pop').forEach((toast, idx) => {
+                const baseDuration = parseInt(toast.dataset.toastMs || '1600', 10);
+                let remaining = baseDuration + idx * 250;
+                let startedAt = Date.now();
+                let timer = setTimeout(() => dismissToast(toast), remaining);
+
+                toast.addEventListener('mouseenter', () => {
+                    clearTimeout(timer);
+                    remaining = Math.max(350, remaining - (Date.now() - startedAt));
+                });
+                toast.addEventListener('mouseleave', () => {
+                    startedAt = Date.now();
+                    timer = setTimeout(() => dismissToast(toast), remaining);
+                });
+
+                const closeBtn = toast.querySelector('[data-toast-close]');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        clearTimeout(timer);
+                        dismissToast(toast);
+                    });
+                }
+            });
+
+            // Auto-fade inline form non-field error alerts smoothly
+            document.querySelectorAll('[data-auto-dismiss]').forEach((alertEl) => {
+                const ms = parseInt(alertEl.dataset.autoDismiss || '2200', 10);
+                setTimeout(() => {
+                    alertEl.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
+                    alertEl.style.opacity = '0';
+                    alertEl.style.transform = 'translateY(-6px)';
+                    setTimeout(() => alertEl.remove(), 300);
+                }, ms);
+            });
+
+            // Smooth anchor scroll + immediate reveal for Features & How It Works
+            function revealAndScrollToHash(hash) {
+                if (!hash || hash.length < 2) return;
+                const target = document.getElementById(hash.slice(1));
+                if (!target) return;
+                target.classList.add('lu-reveal-visible');
+                target.querySelectorAll('.lu-reveal').forEach((el) => el.classList.add('lu-reveal-visible'));
+                target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+            }
+
+            if (window.location.hash) {
+                setTimeout(() => revealAndScrollToHash(window.location.hash), 60);
+            }
+
+            // Auto-collapse mobile navbar & smooth-scroll when tapping anchor links
+            const navCollapse = document.getElementById('navbarContent');
+            document.querySelectorAll('a[href*="#"]').forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    let dest;
+                    try { dest = new URL(link.href, window.location.href); } catch (_) { return; }
+                    if (dest.origin === window.location.origin && dest.pathname === window.location.pathname && dest.hash) {
+                        const target = document.getElementById(dest.hash.slice(1));
+                        if (target) {
+                            e.preventDefault();
+                            history.replaceState(null, '', dest.hash);
+                            revealAndScrollToHash(dest.hash);
+                        }
+                    }
+                    if (navCollapse && navCollapse.classList.contains('show') && window.bootstrap) {
+                        bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+                    }
+                });
+            });
 
             // ==========================================================
             // PAGE SWITCH & GOING BACK DIRECTIONAL ANIMATIONS

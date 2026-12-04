@@ -21,13 +21,18 @@ def role_required(allowed_roles):
                 return redirect('login')
 
             user_role = getattr(request.user, 'role', None)
-            if user_role not in allowed_roles:
+            is_admin_portal = getattr(request.user, 'is_admin_portal_user', False)
+            has_access = (user_role in allowed_roles) or ('ADMIN' in allowed_roles and is_admin_portal)
+
+            if not has_access:
                 messages.error(
                     request,
                     f"Access Denied: You do not have permission to view the "
                     f"{' / '.join(allowed_roles).capitalize()} portal."
                 )
-                if user_role == 'INSTRUCTOR':
+                if is_admin_portal:
+                    return redirect('admin_portal')
+                elif user_role == 'INSTRUCTOR':
                     return redirect('instructor_dashboard')
                 elif user_role == 'STUDENT':
                     return redirect('student_dashboard')

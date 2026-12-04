@@ -214,3 +214,93 @@ class AccountFeatureTestCase(TestCase):
         })
         self.assertEqual(response.status_code, 200)
         self.assertIn('An account with this email address already exists.', response.context['form'].errors['email'])
+
+    # =========================================================================
+    # 5. ADMIN PORTAL, HOW IT WORKS, POP-UP TOASTS & LINK LOGO TESTS
+    # =========================================================================
+
+    def test_public_registration_blocks_admin_role(self):
+        """Public self-registration must not allow registering as ADMIN."""
+        response = self.client.post(reverse('register'), {
+            'username': 'fake_admin',
+            'email': 'fake.admin@example.com',
+            'role': 'ADMIN',
+            'password': 'Password123#Secure',
+            'confirm_password': 'Password123#Secure',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(User.objects.filter(username='fake_admin').exists())
+
+    def test_superuser_maker_routes_to_admin_portal(self):
+        """Superuser maker logs in and is routed straight to the Admin Portal."""
+        maker = User.objects.create_superuser(
+            username='maker_admin',
+            email='maker@reciteready.test',
+            password='Password123#Secure',
+        )
+        self.client.login(username='maker_admin', password='Password123#Secure')
+        response = self.client.get(reverse('role_dashboard'))
+        self.assertRedirects(response, reverse('admin_portal'))
+
+        portal_resp = self.client.get(reverse('admin_portal'))
+        self.assertEqual(portal_resp.status_code, 200)
+        self.assertContains(portal_resp, 'Maker &amp; Administrator Portal')
+        self.assertContains(portal_resp, 'student_juan')
+        self.assertTrue(maker.is_admin_portal_user)
+
+    def test_non_admin_blocked_from_admin_portal(self):
+        """Students and instructors cannot access the Admin Portal or admin actions."""
+        self.client.login(username='student_juan', password='Password123#Secure')
+        self.assertRedirects(self.client.get(reverse('admin_portal')), reverse('student_dashboard'))
+
+        toggle_resp = self.client.post(reverse('admin_toggle_user_active', args=[self.instructor.id]))
+        self.assertRedirects(toggle_resp, reverse('student_dashboard'))
+        self.instructor.refresh_from_db()
+        self.assertTrue(self.instructor.is_active)
+
+    def test_admin_can_manage_users_and_cannot_deactivate_self(self):
+        """Admin can toggle another user's active state and role, but cannot disable self."""
+        maker = User.objects.create_superuser(
+            username='maker_boss',
+            email='boss@reciteready.test',
+            password='Password123#Secure',
+        )
+        self.client.login(username='maker_boss', password='Password123#Secure')
+
+        # Toggle student inactive
+        resp = self.client.post(reverse('admin_toggle_user_active', args=[self.student.id]))
+        self.assertRedirects(resp, reverse('admin_portal'))
+        self.student.refresh_from_db()
+        self.assertFalse(self.student.is_active)
+
+        # Promote student to instructor
+        resp = self.client.post(reverse('admin_change_user_role', args=[self.student.id]), {'role': 'INSTRUCTOR'})
+        self.assertRedirects(resp, reverse('admin_portal'))
+        self.student.refresh_from_db()
+        self.assertEqual(self.student.role, 'INSTRUCTOR')
+
+        # Self-deactivation blocked
+        self.client.post(reverse('admin_toggle_user_active', args=[maker.id]))
+        maker.refresh_from_db()
+        self.assertTrue(maker.is_active)
+
+    def test_homepage_has_how_it_works_and_brand_logo_meta_tags(self):
+        """Landing page exposes the #workflow How It Works section and favicon/OG link logos."""
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="workflow"')
+        self.assertContains(response, 'How It Works')
+        self.assertContains(response, 'img/logo.svg')
+        self.assertContains(response, 'og:image')
+        self.assertContains(response, 'img/og-preview.png')
+
+    def test_login_error_renders_auto_dismiss_toast_popup(self):
+        """Login error renders inside the floating auto-dismiss toast popup stack."""
+        response = self.client.post(reverse('login'), {
+            'username_or_email': 'student_juan',
+            'password': 'WrongPassword123!',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'lu-toast-stack')
+        self.assertContains(response, 'lu-toast-pop')
+        self.assertContains(response, 'Invalid username/email or password.')
