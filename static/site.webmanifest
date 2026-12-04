@@ -1,0 +1,22 @@
+{
+  "name": "ReciteReady — Practice Randomly, Answer Confidently",
+  "short_name": "ReciteReady",
+  "description": "Randomized timed oral recitation drills, shareable question banks, voice transcription, and readiness analytics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e273b",
+  "theme_color": "#263147",
+  "icons": [
+    {
+      "src": "/static/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

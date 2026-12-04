@@ -27,7 +27,7 @@
                 <!-- Overlapping White Seam Pill (Screen 6) -->
                 <div class="text-center px-3">
                     <div class="lu-seam-pill">
-                        <span><i class="bi bi-person-badge me-1"></i> {{ user.get_role_display }}</span>
+                        <span><i class="bi bi-person-badge me-1"></i> {{ user.portal_role_label }}</span>
                         <span class="lu-seam-sep text-muted">&bull;</span>
                         <span>Member since {{ user.date_joined|date:"M Y" }}</span>
                     </div>
@@ -75,7 +75,7 @@
                         <div class="col-md-6">
                             <div class="lu-ink-card p-3">
                                 <small class="text-muted d-block fw-semibold text-uppercase" style="font-size: 0.72rem;">Role / Designation</small>
-                                <span class="fw-bold text-dark">{{ user.get_role_display }}</span>
+                                <span class="fw-bold text-dark">{{ user.portal_role_label }}</span>
                             </div>
                         </div>
                         <div class="col-md-6">

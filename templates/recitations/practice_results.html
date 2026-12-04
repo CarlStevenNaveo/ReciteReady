@@ -67,15 +67,15 @@
                     </div>
                 </div>
 
-                <div class="d-flex flex-wrap justify-content-center gap-2">
-                    <a href="{% url 'practice_setup' session.deck.id %}" class="lu-btn-black lu-btn-chevron text-decoration-none px-4">
+                <div class="lu-action-group justify-content-center">
+                    <a href="{% url 'practice_setup' session.deck.id %}" class="lu-btn-black lu-btn-chevron text-decoration-none px-4 py-2">
                         <span>Practice Again (New Shuffle)</span>
                         <i class="bi bi-chevron-right"></i>
                     </a>
-                    <a href="{% url 'analytics_dashboard' %}" class="lu-btn-outline text-decoration-none px-4">
+                    <a href="{% url 'analytics_dashboard' %}" class="lu-btn-outline text-decoration-none px-4 py-2">
                         View Analytics
                     </a>
-                    <a href="{% url 'deck_detail' session.deck.id %}" class="lu-btn-outline text-decoration-none px-4">
+                    <a href="{% url 'deck_detail' session.deck.id %}" class="lu-btn-outline text-decoration-none px-4 py-2">
                         Back to Deck
                     </a>
                 </div>

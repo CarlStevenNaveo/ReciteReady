@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c8da8"/>
+      <stop offset="48%" stop-color="#3c4b68"/>
+      <stop offset="100%" stop-color="#182134"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="12" y1="10" x2="108" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="6" y1="6" x2="122" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="76%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <!-- Crystal Glass Rounded Tile -->
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#bgGrad)"/>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#glassShine)"/>
+  <rect x="7.5" y="7.5" width="113" height="113" rx="28.5" stroke="url(#rimStroke)" stroke-width="3"/>
+  <!-- Left Bracket [ -->
+  <path d="M40 36H31C28.79 36 27 37.79 27 40V88C27 90.21 28.79 92 31 92H40" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Bracket ] -->
+  <path d="M88 36H97C99.21 36 101 37.79 101 40V88C101 90.21 99.21 92 97 92H88" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Oral Recitation Soundwave Bars -->
+  <rect x="46" y="54" width="6.5" height="20" rx="3.25" fill="#e2ecff" fill-opacity="0.9"/>
+  <rect x="60.75" y="42" width="6.5" height="44" rx="3.25" fill="#ffffff"/>
+  <rect x="75.5" y="50" width="6.5" height="28" rx="3.25" fill="#e2ecff" fill-opacity="0.9"/>
+</svg>

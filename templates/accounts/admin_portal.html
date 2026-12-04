@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Portal | recite ready{% endblock %}
+
+{% block content %}
+<div class="container py-3 py-lg-4">
+    <!-- Crystal Liquid Glass Admin Hero Header -->
+    <div class="lu-card mb-4">
+        <div class="lu-dark-curved-top p-4 p-lg-5 pb-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-4">
+                <div class="d-flex align-items-center gap-3">
+                    {% if user.profile_photo %}
+                        <img src="{{ user.profile_photo.url }}" alt="{{ user.username }}" class="avatar-circle" style="width: 60px; height: 60px;">
+                    {% else %}
+                        <div class="avatar-circle" style="width: 60px; height: 60px; font-size: 1.35rem;">
+                            {{ user.first_name|default:user.username|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
+                        </div>
+                    {% endif %}
+                    <div>
+                        <span class="small text-white-50 text-uppercase fw-semibold d-block mb-1" style="letter-spacing: 0.08em;">
+                            <i class="bi bi-shield-lock-fill me-1"></i> Maker &amp; Administrator Portal
+                        </span>
+                        <h2 class="fw-bold text-white mb-0">
+                            Welcome, {% if user.first_name %}{{ user.first_name }} {{ user.last_name }}{% else %}{{ user.username }}{% endif %}
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="lu-action-group">
+                    <a href="{% url 'deck_create' %}" class="lu-btn-white text-decoration-none btn-sm px-3 py-2">
+                        <i class="bi bi-plus-lg me-1"></i> Create Deck
+                    </a>
+                    <a href="{% url 'deck_list' %}" class="lu-btn-glass-header btn-sm text-decoration-none px-3 py-2">
+                        <i class="bi bi-stack me-1"></i> Question Bank
+                    </a>
+                    {% if user.is_staff or user.is_superuser %}
+                        <a href="/admin/" class="lu-btn-glass-header btn-sm text-decoration-none px-3 py-2" target="_blank" rel="noopener">
+                            <i class="bi bi-sliders me-1"></i> Django Admin
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Crystal Seam Stats Pill -->
+        <div class="text-center px-3">
+            <div class="lu-seam-pill flex-wrap justify-content-center">
+                <span><i class="bi bi-people-fill me-1"></i> {{ stats.total_users }} Users ({{ stats.active_users }} Active)</span>
+                <span class="lu-seam-sep text-muted">&bull;</span>
+                <span><i class="bi bi-stack me-1"></i> {{ stats.total_decks }} Decks</span>
+                <span class="lu-seam-sep text-muted">&bull;</span>
+                <span><i class="bi bi-patch-question-fill me-1"></i> {{ stats.total_questions }} Questions</span>
+                <span class="lu-seam-sep text-muted">&bull;</span>
+                <span><i class="bi bi-graph-up me-1"></i> {{ stats.platform_avg }} Platform Avg</span>
+            </div>
+        </div>
+
+        <!-- Platform Overview KPI Tiles -->
+        <div class="p-4 p-lg-5 pt-4">
+            <div class="row g-3 g-lg-4">
+                <div class="col-6 col-md-3">
+                    <div class="lu-ink-card p-3 p-lg-4 text-center h-100 d-flex flex-column justify-content-center">
+                        <div class="fs-2 fw-bold font-display text-dark">{{ stats.student_count }}</div>
+                        <div class="small text-muted">Students</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lu-ink-card p-3 p-lg-4 text-center h-100 d-flex flex-column justify-content-center">
+                        <div class="fs-2 fw-bold font-display text-dark">{{ stats.instructor_count }}</div>
+                        <div class="small text-muted">Instructors</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lu-ink-card p-3 p-lg-4 text-center h-100 d-flex flex-column justify-content-center">
+                        <div class="fs-2 fw-bold font-display text-dark">{{ stats.admin_count }}</div>
+                        <div class="small text-muted">Admins / Makers</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="lu-ink-card p-3 p-lg-4 text-center h-100 d-flex flex-column justify-content-center">
+                        <div class="fs-2 fw-bold font-display text-dark">{{ stats.completed_sessions }}</div>
+                        <div class="small text-muted">Completed Drills</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Section -->
+    <div class="lu-card p-4 p-lg-5 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h4 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-people-fill"></i> User Accounts &amp; Roles
+                </h4>
+                <p class="small text-muted mb-0">Search accounts, promote instructors or admins, and activate or suspend access.</p>
+            </div>
+
+            <form method="get" class="d-flex flex-wrap align-items-center gap-2">
+                <input type="text" name="q" value="{{ search_q }}" class="form-control form-control-sm" style="min-width: 245px; width: auto;" placeholder="Search username or email...">
+                <select name="role" class="form-select form-select-sm" style="width: auto; min-width: 140px;">
+                    <option value="ALL" {% if role_filter == 'ALL' %}selected{% endif %}>All Roles</option>
+                    <option value="STUDENT" {% if role_filter == 'STUDENT' %}selected{% endif %}>Students</option>
+                    <option value="INSTRUCTOR" {% if role_filter == 'INSTRUCTOR' %}selected{% endif %}>Instructors</option>
+                    <option value="ADMIN" {% if role_filter == 'ADMIN' %}selected{% endif %}>Admins</option>
+                </select>
+                <button type="submit" class="lu-btn-black btn-sm px-3">Filter</button>
+                {% if search_q or role_filter != 'ALL' %}
+                    <a href="{% url 'admin_portal' %}" class="lu-btn-outline btn-sm text-decoration-none px-3">Reset</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Activity</th>
+                        <th>Status</th>
+                        <th class="text-end">Admin Controls</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for account in users_list %}
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark font-display">
+                                    {{ account.get_full_name|default:account.username }}
+                                    {% if account.is_superuser %}
+                                        <span class="lu-pill-dark ms-1" style="font-size: 0.66rem;">Maker</span>
+                                    {% endif %}
+                                </div>
+                                <div class="small text-muted text-break">@{{ account.username }} &bull; {{ account.email }}</div>
+                            </td>
+                            <td>
+                                <span class="{% if account.is_admin_portal_user %}lu-pill-dark{% elif account.role == 'INSTRUCTOR' %}lu-pill-outline{% else %}lu-pill-soft{% endif %}" style="font-size: 0.72rem;">
+                                    {{ account.portal_role_label }}
+                                </span>
+                            </td>
+                            <td class="small text-secondary text-nowrap">
+                                {{ account.deck_count }} decks &bull; {{ account.session_count }} drills
+                            </td>
+                            <td>
+                                {% if account.is_active %}
+                                    <span class="lu-pill-outline" style="font-size: 0.72rem;">
+                                        <i class="bi bi-check-circle-fill"></i> Active
+                                    </span>
+                                {% else %}
+                                    <span class="lu-pill-soft text-danger" style="font-size: 0.72rem;">
+                                        <i class="bi bi-slash-circle"></i> Disabled
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                {% if account.id == user.id %}
+                                    <span class="small text-muted fst-italic">Current Session</span>
+                                {% else %}
+                                    <div class="d-inline-flex flex-nowrap justify-content-end align-items-center gap-2">
+                                        <form method="post" action="{% url 'admin_change_user_role' account.id %}" class="d-inline-flex flex-nowrap align-items-center gap-2">
+                                            {% csrf_token %}
+                                            <select name="role" class="form-select form-select-sm" style="width: auto; min-width: 118px; padding-top: 0.38rem; padding-bottom: 0.38rem;" aria-label="Change role for {{ account.username }}">
+                                                <option value="STUDENT" {% if account.role == 'STUDENT' %}selected{% endif %}>Student</option>
+                                                <option value="INSTRUCTOR" {% if account.role == 'INSTRUCTOR' %}selected{% endif %}>Instructor</option>
+                                                <option value="ADMIN" {% if account.role == 'ADMIN' %}selected{% endif %}>Admin</option>
+                                            </select>
+                                            <button type="submit" class="lu-btn-outline btn-sm px-3 py-1">Save</button>
+                                        </form>
+                                        <form method="post" action="{% url 'admin_toggle_user_active' account.id %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="lu-btn-black btn-sm px-3 py-1">
+                                                {% if account.is_active %}Disable{% else %}Activate{% endif %}
+                                            </button>
+                                        </form>
+                                    </div>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted small">
+                                No matching user accounts found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Bottom Two-Column Moderation & Live Sessions Grid -->
+    <div class="row g-4">
+        <!-- Platform Deck Moderation -->
+        <div class="col-lg-7">
+            <div class="lu-card p-4 p-lg-5 h-100">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">All Platform Decks</h5>
+                        <span class="small text-muted">{{ stats.public_decks }} public of {{ stats.total_decks }} total decks</span>
+                    </div>
+                    <a href="{% url 'deck_list' %}" class="lu-btn-outline btn-sm text-decoration-none px-3">
+                        Open Library
+                    </a>
+                </div>
+
+                {% if all_decks %}
+                    <div class="d-flex flex-column gap-3">
+                        {% for deck in all_decks %}
+                            <div class="lu-ink-card p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                <div class="flex-grow-1" style="min-width: 200px;">
+                                    <a href="{% url 'deck_detail' deck.id %}" class="fw-bold text-dark text-decoration-none d-block font-display">
+                                        {{ deck.title }}
+                                    </a>
+                                    <div class="small text-muted">
+                                        By @{{ deck.owner.username }} &bull; {{ deck.question_count }} Qs &bull; <code>{{ deck.share_code }}</code>
+                                    </div>
+                                </div>
+                                <div class="lu-action-group">
+                                    <form method="post" action="{% url 'admin_toggle_deck_public' deck.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="submit" class="lu-btn-outline btn-sm px-3">
+                                            {% if deck.is_public %}<i class="bi bi-globe me-1"></i> Public{% else %}<i class="bi bi-lock me-1"></i> Private{% endif %}
+                                        </button>
+                                    </form>
+                                    <form method="post" action="{% url 'admin_delete_deck' deck.id %}" class="d-inline" onsubmit="return confirm('Permanently delete deck {{ deck.title|escapejs }}?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="lu-btn-outline btn-sm px-3 text-danger" title="Delete deck">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center rounded-4 bg-light border small text-secondary">
+                        No recitation decks have been created yet.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Recent Platform Drills -->
+        <div class="col-lg-5">
+            <div class="lu-card p-4 p-lg-5 h-100">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-4">
+                    <h5 class="fw-bold text-dark mb-0">Recent Platform Drills</h5>
+                    <span class="lu-pill-outline" style="font-size: 0.72rem;">Live Log</span>
+                </div>
+
+                {% if recent_sessions %}
+                    <div class="d-flex flex-column gap-3">
+                        {% for s in recent_sessions %}
+                            <a href="{% url 'practice_results' s.id %}" class="lu-list-row">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="lu-square-tile-sm" style="width: 44px; height: 44px; font-size: 0.88rem; font-family: 'Jost', sans-serif; font-weight: 700;">
+                                        {{ s.score_percentage|floatformat:0 }}%
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark">{{ s.user.get_full_name|default:s.user.username }}</div>
+                                        <div class="small text-muted">
+                                            {{ s.deck.title|truncatechars:34 }} &bull; {{ s.completed_at|date:"M d, Y" }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="lu-play-circle"><i class="bi bi-play-fill"></i></span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center rounded-4 bg-light border small text-secondary">
+                        No completed recitation drills recorded yet.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

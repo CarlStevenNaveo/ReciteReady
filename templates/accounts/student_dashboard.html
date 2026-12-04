@@ -52,13 +52,13 @@
             </div>
         </div>
 
-        <!-- Screen 3: "Recommended for you" Black Square Tiles -->
-        <div class="p-4 p-md-5 pt-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
+        <!-- Quick Actions Square Tiles -->
+        <div class="p-4 p-lg-5 pt-4">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-4">
                 <h5 class="fw-bold text-dark mb-0">Quick Actions</h5>
                 <a href="{% url 'deck_list' %}" class="small fw-semibold text-dark text-decoration-none">View all <i class="bi bi-chevron-right"></i></a>
             </div>
-            <div class="row g-3 text-center">
+            <div class="row g-3 g-lg-4 text-center">
                 <div class="col-4 col-sm-2">
                     <a href="{% url 'deck_list' %}" class="lu-square-tile-wrap">
                         <div class="lu-square-tile"><i class="bi bi-stack"></i></div>
@@ -136,12 +136,12 @@
                             </div>
                         </div>
 
-                        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
-                            <a href="{% url 'practice_setup' latest_deck.id %}" class="lu-btn-black lu-btn-chevron text-decoration-none btn-sm flex-grow-1 justify-content-between px-3 py-2">
+                        <div class="lu-action-group mt-4 pt-3 border-top">
+                            <a href="{% url 'practice_setup' latest_deck.id %}" class="lu-btn-black lu-btn-chevron text-decoration-none btn-sm flex-grow-1 justify-content-between px-4 py-2">
                                 <span>Start Random Practice</span>
                                 <i class="bi bi-chevron-right"></i>
                             </a>
-                            <a href="{% url 'deck_detail' latest_deck.id %}" class="lu-btn-outline text-decoration-none btn-sm px-3 py-2">
+                            <a href="{% url 'deck_detail' latest_deck.id %}" class="lu-btn-outline text-decoration-none btn-sm px-4 py-2">
                                 View Deck
                             </a>
                         </div>
@@ -171,7 +171,7 @@
                 </div>
 
                 {% if recent_sessions %}
-                    <div class="d-flex flex-column gap-2">
+                    <div class="d-flex flex-column gap-3">
                         {% for s in recent_sessions %}
                             <a href="{% url 'practice_results' s.id %}" class="lu-list-row">
                                 <div class="d-flex align-items-center gap-3">
@@ -223,24 +223,24 @@
                 </div>
 
                 <!-- Screen 4 Side-by-Side Stat Tiles -->
-                <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
-                    <div class="row g-2 mb-4">
+                <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between gap-4">
+                    <div class="row g-3">
                         <div class="col-6">
-                            <div class="lu-ink-card p-3 text-center h-100">
+                            <div class="lu-ink-card p-3 text-center h-100 d-flex flex-column justify-content-center">
                                 <div class="fs-3 fw-bold font-display text-dark">{{ stats.completed_recitations }}</div>
                                 <div class="small text-muted">Completed Drills</div>
                             </div>
                         </div>
                         <div class="col-6">
-                            <div class="lu-ink-card p-3 text-center h-100">
+                            <div class="lu-ink-card p-3 text-center h-100 d-flex flex-column justify-content-center">
                                 <div class="fs-3 fw-bold font-display text-dark">{{ stats.overall_grade }}</div>
                                 <div class="small text-muted">Average Score</div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="d-grid gap-2">
-                        <a href="{% url 'analytics_dashboard' %}" class="lu-btn-black lu-btn-chevron text-decoration-none py-2 px-3">
+                    <div class="d-grid gap-3">
+                        <a href="{% url 'analytics_dashboard' %}" class="lu-btn-black lu-btn-chevron text-decoration-none py-2 px-4">
                             <span>View Weak Areas</span>
                             <i class="bi bi-chevron-right"></i>
                         </a>

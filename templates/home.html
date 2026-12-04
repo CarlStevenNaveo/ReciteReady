@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}recite ready | Practice Randomly, Answer Confidently{% endblock %}
 
@@ -58,8 +59,8 @@
                 </svg>
 
                 <div class="lu-onboard-inner">
-                    <div class="lu-brand-mark mb-3" style="width: 46px; height: 46px; font-size: 1.2rem; border-radius: 14px;">
-                        [ ]
+                    <div class="mb-3">
+                        <img src="{% static 'img/logo.svg' %}" alt="ReciteReady logo" width="48" height="48" style="border-radius: 14px; filter: drop-shadow(0 8px 18px rgba(8,13,24,0.28));">
                     </div>
                     <h1 class="display-5 fw-bold text-dark mb-2" style="line-height: 1.12;">
                         recite ready
@@ -109,14 +110,14 @@
                     </div>
                 </div>
 
-                <!-- Bottom Row: Indicator Dots + Black Chevron CTA (Screen 1) -->
-                <div class="lu-onboard-inner d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3 border-top">
+                <!-- Bottom Row: Indicator Dots + Primary CTA Buttons -->
+                <div class="lu-onboard-inner d-flex flex-wrap align-items-center justify-content-between gap-3 pt-4 mt-2 border-top">
                     <div class="d-flex align-items-center gap-2">
                         <span class="lu-dot-active"></span>
                         <span class="lu-dot"></span>
                         <span class="lu-dot"></span>
                     </div>
-                    <div class="d-flex gap-2">
+                    <div class="lu-action-group">
                         <a href="{% url 'login' %}" class="lu-btn-outline text-decoration-none px-4">
                             Log In
                         </a>
@@ -171,40 +172,48 @@
                 </div>
 
                 <!-- Lower White Section: Recommended Black Tiles + Ink-Bordered Rows (Screen 3) -->
-                <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
-                    <div class="mb-4">
+                <div class="p-4 p-lg-5 flex-grow-1 d-flex flex-column justify-content-between gap-4">
+                    <div>
                         <div class="fw-bold font-display text-dark mb-3">Core Modules</div>
-                        <div class="d-flex justify-content-between gap-2 flex-wrap">
-                            <div class="lu-square-tile-wrap">
-                                <div class="lu-square-tile" style="width: 58px; height: 58px; font-size: 1.35rem; border-radius: 14px;">
-                                    <i class="bi bi-stack"></i>
+                        <div class="row g-3 text-center">
+                            <div class="col-3">
+                                <div class="lu-square-tile-wrap">
+                                    <div class="lu-square-tile" style="width: 56px; height: 56px; font-size: 1.3rem; border-radius: 16px;">
+                                        <i class="bi bi-stack"></i>
+                                    </div>
+                                    <span class="lu-tile-label">Decks</span>
                                 </div>
-                                <span class="lu-tile-label">Decks</span>
                             </div>
-                            <div class="lu-square-tile-wrap">
-                                <div class="lu-square-tile" style="width: 58px; height: 58px; font-size: 1.35rem; border-radius: 14px;">
-                                    <i class="bi bi-shuffle"></i>
+                            <div class="col-3">
+                                <div class="lu-square-tile-wrap">
+                                    <div class="lu-square-tile" style="width: 56px; height: 56px; font-size: 1.3rem; border-radius: 16px;">
+                                        <i class="bi bi-shuffle"></i>
+                                    </div>
+                                    <span class="lu-tile-label">Random</span>
                                 </div>
-                                <span class="lu-tile-label">Random</span>
                             </div>
-                            <div class="lu-square-tile-wrap">
-                                <div class="lu-square-tile" style="width: 58px; height: 58px; font-size: 1.35rem; border-radius: 14px;">
-                                    <i class="bi bi-mic-fill"></i>
+                            <div class="col-3">
+                                <div class="lu-square-tile-wrap">
+                                    <div class="lu-square-tile" style="width: 56px; height: 56px; font-size: 1.3rem; border-radius: 16px;">
+                                        <i class="bi bi-mic-fill"></i>
+                                    </div>
+                                    <span class="lu-tile-label">Voice</span>
                                 </div>
-                                <span class="lu-tile-label">Voice</span>
                             </div>
-                            <div class="lu-square-tile-wrap">
-                                <div class="lu-square-tile" style="width: 58px; height: 58px; font-size: 1.35rem; border-radius: 14px;">
-                                    <i class="bi bi-bar-chart-fill"></i>
+                            <div class="col-3">
+                                <div class="lu-square-tile-wrap">
+                                    <div class="lu-square-tile" style="width: 56px; height: 56px; font-size: 1.3rem; border-radius: 16px;">
+                                        <i class="bi bi-bar-chart-fill"></i>
+                                    </div>
+                                    <span class="lu-tile-label">Scores</span>
                                 </div>
-                                <span class="lu-tile-label">Scores</span>
                             </div>
                         </div>
                     </div>
 
                     <div>
-                        <div class="fw-bold font-display text-dark mb-2">Sample Recitation Drills</div>
-                        <div class="d-flex flex-column gap-2">
+                        <div class="fw-bold font-display text-dark mb-3">Sample Recitation Drills</div>
+                        <div class="d-flex flex-column gap-3">
                             <div class="lu-list-row py-2 px-3">
                                 <div>
                                     <div class="fw-bold small text-dark">1NF, 2NF, 3NF &amp; BCNF Defense</div>
@@ -226,17 +235,17 @@
         </div>
     </div>
 
-    <!-- Features Section (Screen 4 Stat Style) -->
-    <div id="features" class="py-4">
-        <div class="text-center mb-4">
+    <!-- Features Section -->
+    <section id="features" class="lu-section-anchor py-4 py-lg-5">
+        <div class="text-center mb-4 mb-lg-5">
             <span class="lu-pill-outline mb-2">Built for Academic Confidence</span>
-            <h2 class="fw-bold text-dark mb-1">Tailored for Students &amp; Instructors</h2>
-            <p class="text-secondary small">Minimalist, distraction-free workspace designed for high-focus oral recitation mastery.</p>
+            <h2 class="fw-bold text-dark mb-2">Tailored for Students &amp; Instructors</h2>
+            <p class="text-secondary small mx-auto" style="max-width: 540px;">Minimalist, distraction-free workspace designed for high-focus oral recitation mastery across desktop and mobile devices.</p>
         </div>
 
-        <div class="row g-4 lu-reveal" id="workflow">
+        <div class="row g-4 lu-reveal">
             <div class="col-md-6">
-                <div class="lu-card p-4 h-100">
+                <div class="lu-card p-4 p-lg-5 h-100">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <div class="lu-square-tile-sm">
                             <i class="bi bi-person-workspace"></i>
@@ -246,10 +255,10 @@
                             <h4 class="fw-bold text-dark mb-0">Student Portal</h4>
                         </div>
                     </div>
-                    <p class="text-secondary small mb-3">
+                    <p class="text-secondary small mb-4">
                         Stop memorizing question order. Shuffle prompts into timed oral drills, speak your answers aloud, and track weak spots until you're recitation-ready.
                     </p>
-                    <div class="d-flex flex-column gap-2">
+                    <div class="d-flex flex-column gap-3">
                         <div class="lu-ink-card px-3 py-2 small d-flex align-items-center gap-2">
                             <i class="bi bi-check2-circle fw-bold"></i> Build &amp; share question banks with unique codes
                         </div>
@@ -264,7 +273,7 @@
             </div>
 
             <div class="col-md-6">
-                <div class="lu-card p-4 h-100">
+                <div class="lu-card p-4 p-lg-5 h-100">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <div class="lu-square-tile-sm">
                             <i class="bi bi-mortarboard-fill"></i>
@@ -274,10 +283,10 @@
                             <h4 class="fw-bold text-dark mb-0">Instructor Portal</h4>
                         </div>
                     </div>
-                    <p class="text-secondary small mb-3">
+                    <p class="text-secondary small mb-4">
                         Coordinate classroom oral defenses, publish public study decks for your sections, and evaluate performance using structured criteria.
                     </p>
-                    <div class="d-flex flex-column gap-2">
+                    <div class="d-flex flex-column gap-3">
                         <div class="lu-ink-card px-3 py-2 small d-flex align-items-center gap-2">
                             <i class="bi bi-check2-circle fw-bold"></i> Publish shareable recitation decks to any class section
                         </div>
@@ -291,6 +300,87 @@
                 </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="workflow" class="lu-section-anchor py-4 py-lg-5">
+        <div class="text-center mb-4 mb-lg-5">
+            <span class="lu-pill-outline mb-2"><i class="bi bi-lightning-charge-fill"></i> 4-Step Oral Workflow</span>
+            <h2 class="fw-bold text-dark mb-2">How It Works</h2>
+            <p class="text-secondary small mx-auto" style="max-width: 560px;">Go from raw class notes to confident, timed oral recitation delivery in four simple steps.</p>
+        </div>
+
+        <div class="row g-4 lu-reveal">
+            <div class="col-sm-6 col-lg-3">
+                <div class="lu-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="lu-square-tile-sm"><i class="bi bi-stack"></i></div>
+                        <span class="lu-pill-dark">Step 01</span>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Build or Join a Deck</h5>
+                    <p class="text-secondary small mb-0 flex-grow-1">
+                        Add recitation prompts with difficulty levels and model answers, or join a classmate's deck using an <code>RR-XXXXXX</code> share code.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="lu-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="lu-square-tile-sm"><i class="bi bi-shuffle"></i></div>
+                        <span class="lu-pill-dark">Step 02</span>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Shuffle &amp; Set Timer</h5>
+                    <p class="text-secondary small mb-0 flex-grow-1">
+                        Choose difficulty filters, randomize prompt sequence, and pick a 30s–120s countdown timer (or untimed mode) to simulate real recitations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="lu-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="lu-square-tile-sm"><i class="bi bi-mic-fill"></i></div>
+                        <span class="lu-pill-dark">Step 03</span>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Speak &amp; Self-Score</h5>
+                    <p class="text-secondary small mb-0 flex-grow-1">
+                        Answer aloud with live voice transcription (or type key points), reveal the model answer, and rate your delivery against the rubric.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <div class="lu-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="lu-square-tile-sm"><i class="bi bi-graph-up-arrow"></i></div>
+                        <span class="lu-pill-dark">Step 04</span>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Track Readiness</h5>
+                    <p class="text-secondary small mb-0 flex-grow-1">
+                        Monitor your circular Readiness Index, revisit flagged Target Weak Areas, and schedule recurring practice reminders before defense day.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="lu-card p-4 p-lg-5 mt-4 lu-reveal">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-4">
+                <div>
+                    <h4 class="fw-bold text-dark mb-1">Ready for your next oral defense?</h4>
+                    <p class="text-secondary small mb-0">Create a free Student or Instructor account in under a minute and run your first randomized drill.</p>
+                </div>
+                <div class="lu-action-group">
+                    <a href="{% url 'register' %}" class="lu-btn-black lu-btn-chevron text-decoration-none px-4 py-2">
+                        <span>Get Started Free</span>
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                    <a href="{% url 'login' %}" class="lu-btn-outline text-decoration-none px-4 py-2">
+                        Log In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 {% endblock %}

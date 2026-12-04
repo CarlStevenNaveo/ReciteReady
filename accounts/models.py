@@ -14,6 +14,7 @@ class User(AbstractUser):
     ROLE_CHOICES = [
         ('STUDENT', 'Student'),
         ('INSTRUCTOR', 'Instructor'),
+        ('ADMIN', 'Admin'),
     ]
 
     email = models.EmailField(unique=True)
@@ -35,6 +36,16 @@ class User(AbstractUser):
         blank=True,
         null=True
     )
+
+    @property
+    def is_admin_portal_user(self):
+        return bool(self.role == 'ADMIN' or self.is_staff or self.is_superuser)
+
+    @property
+    def portal_role_label(self):
+        if self.is_admin_portal_user:
+            return 'Admin'
+        return self.get_role_display()
 
     def __str__(self):
         return self.username

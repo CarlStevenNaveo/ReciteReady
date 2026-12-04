@@ -30,16 +30,16 @@ from .models import (
 
 logger = logging.getLogger(__name__)
 
-ALLOWED_ROLES = ['STUDENT', 'INSTRUCTOR']
+ALLOWED_ROLES = ['STUDENT', 'INSTRUCTOR', 'ADMIN']
 VALID_RATINGS = {choice[0] for choice in PracticeAttempt.RATING_CHOICES}
 
 
 def _can_view_deck(user, deck):
-    return deck.is_public or deck.owner_id == user.id or user.is_staff
+    return deck.is_public or deck.owner_id == user.id or user.is_admin_portal_user
 
 
 def _can_edit_deck(user, deck):
-    return deck.owner_id == user.id or user.is_staff
+    return deck.owner_id == user.id or user.is_admin_portal_user
 
 
 def _parse_positive_int(raw_value):
@@ -572,7 +572,7 @@ def practice_results_view(request, session_id):
     POST with end_early=1 cleanly finalizes an in-progress session (PRG pattern); GET is read-only.
     """
     base_qs = PracticeSession.objects.select_related('deck', 'user')
-    if request.user.role == 'INSTRUCTOR' or request.user.is_staff:
+    if request.user.role == 'INSTRUCTOR' or request.user.is_admin_portal_user:
         practice_session = get_object_or_404(base_qs, id=session_id)
     else:
         practice_session = get_object_or_404(base_qs, id=session_id, user=request.user)
